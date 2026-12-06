@@ -2580,15 +2580,14 @@ function rBahth(){
      ${HASPIC(v)?`<img loading="lazy" decoding="async" src="${IMG(v)}" style="width:44px">`:""}<b>${v.bn}</b><span class="kchip ar">${v.k}</span><span class="kchip">${v.tr==="T"?"মুতাআদ্দি (সকর্মক)":"লাযেম (অকর্মক)"}</span></div>
    <div class="sag" id="sag"><div class="mini">📜 সরফে সগীর (সংক্ষিপ্ত গারদান) — চাপ দিলে শুনবেন</div><div class="ar">${saghir(v)}</div></div>
    <div class="bchips">${BGRP.map(([t,ks])=>`<div class="bg"><span class="bgl">${t}</span>${ks.map(k=>`<button class="chip ${k===bk?"on":""} ${F[k]?"":"dim"}" data-k="${k}">${ABK[k].bn}</button>`).join("")}</div>`).join("")}</div>
-   <div class="bhead"><div><div class="ar bt">${isSifa?"اَلصِّفَةُ الْمُشَبَّهَةُ":a.ar}</div><div><b>${isSifa?"সিফাতে মুশাব্বাহা":a.bn}</b> · ${a.g}</div></div>
+   <div class="bhead"><div><div class="ar bt">${isSifa?"اَلصِّفَةُ الْمُشَبَّهَةُ":a.ar}</div><div><b>${isSifa?"সিফাতে মুশাব্বাহা":a.bn}</b>${!isSifa&&a.d?" · "+a.d:""}</div></div>
      <div class="ctrl" style="margin:0"><button class="chip ${bhide?"on":""}" id="bhid">🙈 ঢেকে অনুশীলন</button><button class="chip" id="bread">▶ সব পড়ুন</button></div></div>
    <div class="btbl">${rows}</div>
    <div class="prayog">
      <h4>📘 প্রয়োগ ও নিয়ম</h4>
      <p>${isSifa?"বাবে কারুমার ফে'ল গুণ ও স্বভাব বোঝায়, তাই এখান থেকে সাধারণত فَاعِلٌ ওজনের বদলে সিফাতে মুশাব্বাহা আসে: قَرِيبٌ، بَعِيدٌ، كَثِيرٌ، حَسَنٌ، كَبِيرٌ، صَعْبٌ (طَهُرَ থেকে طَاهِرٌ)। অর্থ: গুণটি যার মধ্যে স্থায়ীভাবে আছে।":a.rule}</p>
      <div class="qv" data-say="${a.q[0]}"><small class="qvl">📖 কুরআনে এই বহছ:</small><div class="ar">﴿${a.q[0]}﴾</div><div>${a.q[1]}</div><small>— ${a.q[2]}</small></div>
-     ${myEx(v,a,arr)}
-     <div class="exl gen" data-say="${a.ex[0]}">✏️ <small>সাধারণ উদাহরণ (অন্য ফে'ল দিয়ে):</small> <span class="ar">${a.ex[0]}</span> — ${a.ex[1]}</div>
+     ${(()=>{const me=myEx(v,a,arr);return me||`<div class="exl gen" data-say="${a.ex[0]}">✏️ <small>সাধারণ উদাহরণ (অন্য ফে'ল দিয়ে):</small> <span class="ar">${a.ex[0]}</span> — ${a.ex[1]}</div>`})()}
      ${DV&&DV.some(Boolean)?`<div class="tlnote">🔧 এই বহছের <b>${BNd(DV.filter(Boolean).length)}টি</b> সিগাহয় ই'লাল/পরিবর্তন হয়েছে — প্রতিটি সারির 🔧 চাপুন, অথবা <button class="chip" id="tlAll">সব তা'লীল খুলুন</button> <button class="chip" id="qwOpen2">📚 কাওয়ায়েদুল ই'লাল</button></div>`:""}
      ${arr?taalilHTML(v,false,arr,DV):""}
    </div>
