@@ -1463,10 +1463,31 @@ body.dark .srbf span{background:#1b2724;border-color:#2c3a36}body.dark .srbf b{c
 #panel .qxa mark,#panel .sent mark{background:#ffe9a8!important;color:#8a3b00!important;border-radius:6px}
 #panel .sent .ar{font-family:var(--far)!important;font-size:24px!important;line-height:1.85!important}
 body.dark #panel .qx,body.dark #panel .sent{background:#2c2818!important;border-color:#4a4127!important}body.dark #panel .qxb,body.dark #panel .sent .bn{color:#e6edf0!important}body.dark #panel details.vdsection{background:#1c2428!important;border-color:#38454d!important}
+
+/* ===== ৩.৯.২ — হোমের ওপরের অংশ: জ্যামিতিক নকশা ও চলমান সরফের মীযান ===== */
+html body #home .hero .bg{display:none!important}
+html body #home .hero .hpat{position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f2db9f' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");border-radius:inherit}
+html body #home .hero>*:not(.hpat){position:relative;z-index:1}
+html body #home .hero .hmz{position:absolute!important;top:16px;right:14px;width:132px;z-index:2;text-align:center;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(242,219,159,.42);padding:8px 6px 9px;box-shadow:0 8px 20px rgba(0,0,0,.18);contain:layout paint;transform:translateZ(0)}
+html body #home .hero .hmz small{display:block;font:600 10.5px/1.3 var(--fbn);color:#cfe3da;letter-spacing:.2px}
+html body #home .hero .hmzw{font:700 34px/1.65 "Amiri",var(--far);color:#f2db9f;min-height:56px;transition:opacity .35s,transform .35s;white-space:nowrap;will-change:opacity,transform}
+html body #home .hero .hmzl{font:500 11.5px/1.35 var(--fbn);color:#fff;opacity:.92;min-height:16px;transition:opacity .35s}
+html body #home .hero .hmz.fade .hmzw{opacity:0;transform:translateY(-6px)}html body #home .hero .hmz.fade .hmzl{opacity:0}
+html body #home .hero .hmzd{display:flex;justify-content:center;gap:3px;margin-top:5px}
+html body #home .hero .hmzd i{width:5px;height:5px;border-radius:5px;background:rgba(255,255,255,.3);}
+html body #home .hero .hmzd i.on{width:14px;background:#f2db9f}
+html body #home .hero h1,html body #home .hero .arT,html body #home .hero .hsum{padding-right:148px!important;box-sizing:border-box}
+html body #home .hero h1{font-size:clamp(21px,5.8vw,36px)!important;line-height:1.15!important;white-space:nowrap}
+html body #home .hero .arT{font-size:clamp(19px,5vw,26px)!important;line-height:1.7!important}
+html body #home .hero .hsum{font-size:12.5px!important;margin-top:8px!important}
+html body #home .hero .hsum{display:block}
+html body #home .hero .hsrch2{margin-top:16px!important}
+@media(min-width:700px){html body #home .hero .hmz{width:168px;top:22px;right:24px}html body #home .hero .hmzw{font-size:44px;min-height:72px}html body #home .hero h1,html body #home .hero .arT,html body #home .hero .hsum{padding-right:200px!important}}
+@media(max-width:390px){html body #home .hero .hmz{width:106px;right:10px}html body #home .hero .hmzw{font-size:27px;min-height:46px}html body #home .hero .hmz small{font-size:9.5px}html body #home .hero .hmzl{font-size:10.5px}html body #home .hero h1{font-size:19.5px!important}html body #home .hero h1,html body #home .hero .arT,html body #home .hero .hsum{padding-right:116px!important}}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:100001;background:radial-gradient(120% 80% at 50% 0%,#2f7a69 0%,#1b5245 45%,#0f3a30 100%);color:#fff;font-family:system-ui,sans-serif;transition:opacity .45s"><div style="position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden"><i style="display:block;height:100%;width:40%;border-radius:9px;background:#f2db9f;animation:bootRun 1s ease-in-out infinite"></i></div><div style="font-size:12px;opacity:.75">Arabic Verb Lab · সংস্করণ ৩.৯.১</div></div><style>@keyframes bootRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}html{background:#0f3a30}</style></div>
+<div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:100001;background:radial-gradient(120% 80% at 50% 0%,#2f7a69 0%,#1b5245 45%,#0f3a30 100%);color:#fff;font-family:system-ui,sans-serif;transition:opacity .45s"><div style="position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden"><i style="display:block;height:100%;width:40%;border-radius:9px;background:#f2db9f;animation:bootRun 1s ease-in-out infinite"></i></div><div style="font-size:12px;opacity:.75">Arabic Verb Lab · সংস্করণ ৩.৯.২</div></div><style>@keyframes bootRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}html{background:#0f3a30}</style></div>
 <script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.remove()},9000)</script>
 <canvas id="fx"></canvas>
 <header><div class="in">
@@ -1484,7 +1505,8 @@ body.dark #panel .qx,body.dark #panel .sent{background:#2c2818!important;border-
 <!-- HOME -->
 <section id="home">
   <div class="hero">
-    <div class="bg ar" aria-hidden="true">فَعَلَ</div>
+    <div class="bg ar" aria-hidden="true">فَعَلَ</div><div class="hpat" aria-hidden="true"></div>
+    <div class="hmz" id="hmz" role="img" aria-label="সরফের মীযান"><small>সরফের মীযান</small><div class="hmzw ar" id="hmzw" dir="rtl">فَعَلَ</div><div class="hmzl" id="hmzl">মাদ্বী — অতীত</div><div class="hmzd" id="hmzd"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <h1>Arabic Verb Lab</h1>
     <div class="arT ar">أَبْوَابُ الثُّلَاثِيِّ الْمُجَرَّدِ وَالْمَزِيدِ فِيهِ</div>
     <p class="hsum"><span id="hcrs">সুলাসি মুজাররাদের ৫টি ও মাযীদ ফীহের ৭টি বাব</span> · <b id="hcount">৩১৫</b>টি ফে'ল<span id="htypes" hidden></span></p><div class="hsrch2"><button class="hsearch hs-v" id="heroSrch" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><b class="hstag">ফে'ল</b><span><span class="hl">ফে'ল, রূপ, মাসদার বা অর্থ খুঁজুন…</span><span class="hsh">ফে'ল বা অর্থ খুঁজুন…</span></span><kbd>/</kbd></button><button class="hsearch hs-i" id="heroIsm" type="button" data-ismopen="2" aria-label="আরবি ইসম ল্যাবে ইসম ও হরফ খুঁজুন"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><b class="hstag">ইসম ও হরফ</b><span><span class="hl">ইসম, পরিভাষা বা অর্থ খুঁজুন…</span><span class="hsh">ইসম বা অর্থ খুঁজুন…</span> <i class="ar">كُتُب · المسلمين</i></span><em>ইসম ল্যাব ›</em></button></div>
@@ -5273,7 +5295,7 @@ var q=Q[k],D=k===1?3.6:2.8;
 var sp=document.createElement("div");sp.className="v23s";sp.setAttribute("role","dialog");sp.setAttribute("aria-label","Arabic Verb Lab");sp.style.setProperty("--d",D+"s");
 sp.innerHTML='<div class="sk">চাপুন ›</div><div class="lg">فِعْل</div><div class="tt">Arabic Verb Lab</div><div class="ta" dir="rtl">مُخْتَبَرُ الْأَفْعَالِ الْعَرَبِيَّةِ</div>'+
  '<div class="bx"><span class="lb">'+q.lb+'</span><span class="ar" dir="rtl">'+q.ar+'</span><span class="bn">'+q.bn+'</span><span class="src">— '+q.src+'</span></div>'+
- '<div class="bar"><i></i></div><div class="by"><b>শরীফুল ইসলাম সজীব</b><br>সহকারী শিক্ষক (আরবী)<div class="ver">সংস্করণ ৩.৯.১</div></div>';
+ '<div class="bar"><i></i></div><div class="by"><b>শরীফুল ইসলাম সজীব</b><br>সহকারী শিক্ষক (আরবী)<div class="ver">সংস্করণ ৩.৯.২</div></div>';
 document.body.appendChild(sp);
 (function(){var b=document.getElementById("boot");if(b){b.style.opacity="0";setTimeout(function(){b.remove()},380)}try{document.documentElement.style.background=""}catch(e){}})();
 var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},520)}
@@ -6069,6 +6091,15 @@ body.dark .hq3>button{box-shadow:none}html body #babs .hpg[data-pg="home"] .crsr
  const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{q3()}catch(e){}return r};
  const _cr=cbRefresh;cbRefresh=function(){const r=_cr.apply(this,arguments);try{q3()}catch(e){}return r};
  try{q3()}catch(e){}
+})();
+</script>
+<script id="v392-mizan">
+(function(){var F=[["فَعَلَ","মাদ্বী — অতীত"],["يَفْعَلُ","মুদ্বারি — বর্তমান"],["اِفْعَلْ","আমর — আদেশ"],["لَا تَفْعَلْ","নাহি — নিষেধ"],["فِعْلٌ","মাসদার"],["فَاعِلٌ","ইসমে ফায়েল — কর্তা"],["مَفْعُولٌ","ইসমে মাফউল — কর্ম"]];
+var k=0,box=document.getElementById("hmz");if(!box)return;var W=document.getElementById("hmzw"),L=document.getElementById("hmzl"),D=document.getElementById("hmzd").children,vis=true;
+try{if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box)}catch(e){}
+var calm=function(){return document.body.classList.contains("calm")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)};
+var n=0,T=setInterval(function(){if(document.hidden||!vis||calm()||!box.offsetParent)return;if(++n>F.length*3){clearInterval(T);return}box.classList.add("fade");setTimeout(function(){k=(k+1)%F.length;W.textContent=F[k][0];L.textContent=F[k][1];for(var i=0;i<D.length;i++)D[i].className=i===k?"on":"";box.classList.remove("fade")},350)},2400);
+box.addEventListener("click",function(){try{speak(F[k][0])}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden)n=Math.max(0,n-F.length)});
 })();
 </script>
 </body>
