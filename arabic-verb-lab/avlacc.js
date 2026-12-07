@@ -82,7 +82,26 @@ const CSS=`
 #avlsh .avn{background:#F1F3F4;border-radius:12px;padding:10px 12px;font-size:13px;color:#4a5552;margin-top:10px}
 #avlsh .avl{text-align:center;margin-top:12px;font-size:14px}#avlsh .avl a,#avlsh .lnk{color:#3F6E94;font-weight:600;cursor:pointer;text-decoration:underline;background:none;border:0;font:inherit;padding:0}
 #avlsh .st{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}#avlsh .st.active{background:#e3f4ec;color:#1f7a55}#avlsh .st.pending{background:#FBF6E9;color:#8a6a14}#avlsh .st.blocked{background:#FDECEA;color:#9b2c21}
-body.dark #avlsh .avc,html.dark #avlsh .avc{background:#1b2422;color:#e6ece9}`;
+/* নকশা খ — গাঢ় অভিজাত */
+#avlsh .avc{background:#173a31;color:#e8efe9}
+#avlsh .avh h3{color:#e9d38d}#avlsh .avx{background:rgba(255,255,255,.1);color:#fff}
+#avlsh .sal{background:none;border:0;padding:4px 0 6px}#avlsh .sal .ar{color:#e9d38d;font-size:24px}#avlsh .sal p{color:#b9c9c0}
+#avlsh .avr{color:#b9c9c0}
+#avlsh .avp{background:#1f4a3f;border:1px solid #2f5c50;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px}
+#avlsh .avp>div:first-child{align-items:center}#avlsh .avp .pl{background:none;color:#b9c9c0;padding:0;margin:0;font-size:12.5px}
+#avlsh .avp b{font-size:32px;color:#fff}#avlsh .avp small{color:#d9bb6a;opacity:1}
+#avlsh ul.avi li{color:#dfe8e3}#avlsh ul.avi li:before{color:#d9bb6a}
+#avlsh ol.avs>li{background:#1f4a3f;color:#dfe8e3;border:1px solid #2a5a4d}#avlsh ol.avs>li:before{background:#d9bb6a;color:#173a31}
+#avlsh ol.avs>li.ok{background:#1f4a3f}#avlsh ol.avs>li.ok:before{background:#2f6b5a;color:#e9d38d}
+#avlsh ol.avs small,#avlsh .pmt{color:#9fb3a8}
+#avlsh .pm{border:0}#avlsh .pm .pmt{color:#6b756f}
+#avlsh .abr{background:rgba(217,187,106,.1);border-color:#6d5f35;color:#e9d38d}
+#avlsh .dua{color:#9fb3a8}
+#avlsh .avl,#avlsh .avl a,#avlsh .lnk{color:#e9d38d}
+#avlsh .avb{background:#d9bb6a;color:#173a31}#avlsh .avb.sec{background:transparent;color:#e9d38d;box-shadow:inset 0 0 0 1.5px #d9bb6a}
+#avlsh .pm .avb.sec{color:#173a31;box-shadow:inset 0 0 0 1.5px #173a31}#avlsh .avb.wa{background:#1f9d55;color:#fff}
+#avlsh label{color:#b9c9c0}#avlsh input{border-color:#2f5c50}#avlsh input:focus{border-color:#d9bb6a;box-shadow:0 0 0 3px rgba(217,187,106,.25)}
+#avlsh .avn{background:#1f4a3f;color:#c9d6cf}#avlsh .num code{background:#fff}`;
 function style(){if($("avlcss"))return;const s=document.createElement("style");s.id="avlcss";s.textContent=CSS;document.head.appendChild(s)}
 
 /* ---------- শিট ---------- */

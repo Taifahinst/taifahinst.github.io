@@ -1,4 +1,4 @@
-// Arabic Verb Lab — service worker (fast start) · 4.0.0
+// Arabic Verb Lab — service worker (fast start) · 4.1.1
 // পাতা জমা কপি থেকে সাথে সাথে খোলে; পেছনে নতুন সংস্করণ খোঁজে; নতুন থাকলে অ্যাপকে জানায়।
 const STATIC='avl-static-v1', PAGES='avl-pages-v1';
 const ROOT=new URL('./',self.location.href).href;

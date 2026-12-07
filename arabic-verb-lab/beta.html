@@ -4537,7 +4537,7 @@ function openIsm(focus){try{sfx&&sfx("pop")}catch(e){}
   if(window.ISM_HTML){let o=document.getElementById("ismov");if(!o){ismLd();o=document.createElement("div");o.id="ismov";o.innerHTML='<iframe id="ismfr" title="আরবি ইসম ল্যাব"></iframe>';document.body.appendChild(o);const fr=document.getElementById("ismfr");fr.addEventListener("load",()=>setTimeout(ismLdOff,120),{once:true});setTimeout(ismLdOff,6000);fr.srcdoc=window.ISM_HTML}o.hidden=false;document.body.classList.add("bdopen");if(focus)setTimeout(()=>{try{const f=document.getElementById("ismfr");f.contentWindow.postMessage({ismFocus:1},"*")}catch(e){}},400);return}
   try{sessionStorage.setItem("avlFromApp","1");sessionStorage.setItem("avlY",String(window.scrollY||0))}catch(e){}
   ismLd();
-  setTimeout(()=>{location.href="ism/beta.html?from=app"+(focus?"&focus=1":"")},30)}
+  setTimeout(()=>{location.href="ism/index.html?from=app"+(focus?"&focus=1":"")},30)}
 function closeIsm(){const o=document.getElementById("ismov");if(!o)return;o.hidden=true;document.body.classList.remove("bdopen");try{document.getElementById("ismfr").contentWindow.speechSynthesis.cancel()}catch(e){}}
 addEventListener("message",e=>{if(e.data&&e.data.ismClose)closeIsm()});
 addEventListener("DOMContentLoaded",()=>{const h=document.getElementById("heroIsm");if(h)h.addEventListener("click",ev=>{ev.stopPropagation();openIsm(true)})});
@@ -6161,7 +6161,7 @@ body.dark.avlfree .crs2[data-c]:not([data-c="aj"]),body.dark.avlfree .crs[data-c
 const acc=(()=>{try{return JSON.parse(localStorage.getItem("avlAcc")||"null")}catch(e){return null}})();
 const PAID=!!(acc&&acc.st==="active");
 const AVL=window.AVL={base:"",paid:PAID,acc:acc,
-  load(){return this._p||(this._p=new Promise((res,rej)=>{if(window.AVLUI)return res(window.AVLUI);const s=document.createElement("script");s.src=this.base+"avlacc-beta.js?v=1";s.async=true;s.onload=()=>window.AVLUI?res(window.AVLUI):(this._p=null,rej());s.onerror=()=>{this._p=null;rej()};document.head.appendChild(s)}))},
+  load(){return this._p||(this._p=new Promise((res,rej)=>{if(window.AVLUI)return res(window.AVLUI);const s=document.createElement("script");s.src=this.base+"avlacc.js?v=1";s.async=true;s.onload=()=>window.AVLUI?res(window.AVLUI):(this._p=null,rej());s.onerror=()=>{this._p=null;rej()};document.head.appendChild(s)}))},
   open(view,reason){this.load().then(u=>u.open(view,reason)).catch(()=>{try{toast("প্রিমিয়াম সংস্করণ · আজীবন হাদিয়া মূল্য ৩০০/- · bKash/WhatsApp 01518918666")}catch(e){}})},
   pay(reason){this.open("pay",reason)},
   onChange(){try{AVL.acc=JSON.parse(localStorage.getItem("avlAcc")||"null")}catch(e){}try{decorate()}catch(e){}}};
