@@ -178,6 +178,11 @@ html.dark .rules h4{color:#7cc7b3}
 @keyframes ilWord{0%{opacity:0;transform:translateY(10px)}6%,22%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.ildr *{animation:none!important}.ildr .ilw span:first-child{opacity:1}}
 </style>
+<style id="dvcss">.dvsec{margin-top:14px}.dvh{font-weight:700;color:#173a31;font-size:14.5px;margin:4px 2px 8px;display:flex;align-items:baseline;gap:8px}.dvh small{font-weight:400;font-size:12px;color:#6b756f}
+.dvc{width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:#fff;border:1px solid #dcdfdb;border-inline-start:4px solid #d9bb6a;border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.dvc .w{font-size:1.5em;min-width:3.2em;text-align:center;color:#173a31}.dvc .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dvc .m b{font-size:13.5px;color:#173a31}.dvc .bds{font-size:12.5px;color:#55625f}
+.dvc .go{flex:none;font-size:12px;font-weight:700;color:#173a31;background:#efe3bf;border-radius:8px;padding:4px 8px}
+html.dark .dvh{color:#d7e6df}html.dark .dvc{background:#1b2925;border-color:#2c3b36;border-inline-start-color:#d9bb6a}html.dark .dvc .w,html.dark .dvc .m b{color:#e8efe9}html.dark .dvc .bds{color:#a9b8b1}html.dark .dvc .go{background:rgba(217,187,106,.18);color:#e9d38d}</style>
 </head>
 <body>
 <div class="ildr" id="ildr" aria-hidden="true"><div class="ilg">اِسْم</div><div class="ilt">আরবি ইসম ল্যাব</div><div class="ils">ইসম · হরফ · শরয়ী পরিভাষা</div><div class="ilw"><span>كِتَابٌ ← كُتُبٌ</span><span>مَسْجِدٌ ← مَسَاجِدُ</span><span>طَالِبٌ ← طُلَّابٌ</span><span>صَلَاةٌ ← صَلَوَاتٌ</span></div><div class="ilb"><i></i></div><div class="ilm">খোলা হচ্ছে…</div></div>
@@ -270,7 +275,20 @@ function render(){let L;
   $("resetBtn").hidden=Q||!(TAB!=="all"||BKS.length||LS||SORT!=="l");
   const sc=$("scope");if(Q&&BKS.length){sc.innerHTML=`<span>খোঁজা হচ্ছে শুধু:</span><b>${bkNames()}</b><button id="scAll" type="button">সব বইয়ে খুঁজুন</button>`;sc.classList.add("on")}else sc.classList.remove("on");
   $("list").innerHTML=L.length?listHTML(L):`<div class="empty">${Q?(BKS.length?"বাছাই করা বইয়ে পাওয়া যায়নি। ওপরের «সব বইয়ে খুঁজুন» চাপুন, অথবা":"কিছু পাওয়া যায়নি।")+" হরকত ছাড়া, অন্য বচনে বা বাংলা অর্থে লিখে দেখুন।":"এই ছাঁকনিতে কোনো শব্দ নেই।"}</div>`;
+  if(Q){dvLoad();const R=dvFind(Q);if(R.length){$("list").innerHTML=(L.length?listHTML(L):"")+dvHTML(R);if(!L.length)$("info").textContent=`«${Q}» — ফে'ল থেকে উদ্ভূত ${BN(R.length)}টি রূপ`}}
   $("fcard").style.display=$("hints").style.display=Q?"none":""}
+/* ---------- ফে'ল ল্যাবের ফে'ল থেকে উদ্ভূত ইসম (লেজি-লোড) ---------- */
+let DV=null,DVL=0;const DVT={s:"মাসদার",f:"ইসমে ফা'য়েল",m:"ইসমে মাফ'উল",z:"ইসমে যরফ · ছাঁচ অনুযায়ী",Z:"ইসমে যরফের বহুবচন · ছাঁচ অনুযায়ী",a:"ইসমে আলা · ছাঁচ অনুযায়ী"};
+function dvIdx(){const D=window.DERIV;if(!D)return;DV={V:D.V,M:new Map()};D.D.split("\n").forEach(r=>{const x=r.split("|");const k=norm(x[0]);if(!k)return;let a=DV.M.get(k);if(!a)DV.M.set(k,a=[]);a.push([x[0],x[1],+x[2]])})}
+function dvLoad(){if(DV||DVL)return;if(window.DERIV)return dvIdx();DVL=1;const s=document.createElement("script");s.src="derived.js?v=1";s.async=true;s.onload=()=>{DVL=0;dvIdx();if(Q)render()};s.onerror=()=>{DVL=2};document.head.appendChild(s)}
+function dvFind(q){if(!DV)return[];const k=norm(q),out=[],seen=new Set();const t=x=>{if(x.length<2||seen.has(x))return;seen.add(x);const r=DV.M.get(x);if(r)out.push(...r)};t(k);
+  ["وال","فال","بال","كال","لل","ال","و","ف","ب"].forEach(p=>{if(k.length>p.length+1&&k.startsWith(p))t(k.slice(p.length))});
+  return out.filter(r=>AVLP||DV.V[r[2]][2]).slice(0,16)}
+function dvHTML(R){return `<div class="dvsec"><div class="dvh">ফে'ল থেকে উদ্ভূত রূপ<small>ফে'ল ল্যাবের ফে'ল থেকে</small></div>`+R.map(([w,t,vi])=>{const v=DV.V[vi];return `<button class="dvc" type="button" data-dv="${vi}"><span class="w ar">${w}</span><span class="m"><b>${DVT[t]||""}</b><span class="bds">ফে'ল: <span class="ar">${v[0]}</span>${v[1]?" — "+v[1]:""}</span></span><span class="go">ফে'ল দেখুন ›</span></button>`}).join("")+`</div>`}
+function dvGo(vi){const p=DV&&DV.V[vi]&&DV.V[vi][0];if(!p)return;try{localStorage.setItem("vlabopen",p)}catch(e){}
+  if(window.parent!==window){try{if(parent.openVerb){const b=$("back");b&&b.click();setTimeout(()=>{try{parent.openVerb(p)}catch(e){}},250);return}}catch(e){}}
+  location.href="../beta.html"}
+document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest("[data-dv]");if(d){e.preventDefault();dvGo(+d.dataset.dv)}});
 const BCNT={};E.forEach(e=>e.bks.forEach(b=>BCNT[b]=(BCNT[b]||0)+1));
 function tabs(){const base=E.filter(e=>inBook(e)&&inLs(e));
   $("books").innerHTML=BGRP.map(([g,gs,bs])=>{const allOn=bs.every(b=>BKS.includes(b));return `<div class="bgrp"><button class="bgl" type="button" data-g="${bs.join(",")}" title="পুরো সিরিজ একসাথে বাছাই/বাদ">${g}<small>${allOn?"সব বাছাই ✓":gs+" · সব বাছাই"}</small></button><div class="bch" style="--n:${bs.length===2?2:bs.length}">`+bs.map(b=>`<button class="bk2${BKS.includes(b)?" on":""}${!AVLP&&b!==1?" lk":""}" type="button" data-b="${b}" aria-pressed="${BKS.includes(b)}"><b>${BOOKS[b][0]}</b><small>${BN(BCNT[b]||0)}টি শব্দ</small></button>`).join("")+`</div></div>`}).join("");
