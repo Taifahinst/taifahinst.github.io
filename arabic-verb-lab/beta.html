@@ -1365,8 +1365,49 @@ html body #babs .crsrow .crs small{overflow-wrap:normal;word-break:keep-all}
 @keyframes kidBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){#babs .kidban .kem span{animation:none}}
 </style>
+<style id="v389">
+/* ৩.৮.৯ — পরিচ্ছন্ন হোম */
+#vov,.vov{display:none!important}
+.pgseg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card,#fff);border:1px solid #C9D1D6;border-radius:14px;padding:4px;margin:2px 0 10px;position:sticky;top:calc(var(--hh,58px) + 4px);z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.pgseg button{border:0;border-radius:11px;padding:9px 6px;font:inherit;font-weight:700;font-size:14px;background:none;color:#4d5d62;cursor:pointer}
+.pgseg button.on{background:var(--k2,#2E6B5E);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--k2,#2E6B5E) 35%,transparent)}
+.pgsub{grid-column:1/-1;margin:0 2px 8px;font-size:13px;color:#5b6b70}
+body.dark .pgseg{background:#17211e;border-color:#2c3a36}body.dark .pgseg button{color:#a7b4bb}body.dark .pgseg button.on{color:#fff}body.dark .pgsub{color:#a7b4bb}
+.cgnow .cgo{margin-inline-start:6px;border:0;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;background:var(--k2,#2E6B5E);color:#fff;cursor:pointer;white-space:nowrap}
+.cgnow em{margin-inline-start:auto}
+@media(max-width:520px){.cgnow .cgo{margin-inline-start:0;width:100%;padding:8px 12px;font-size:13.5px}.cgnow em{margin-inline-start:auto}}
+.srcchip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;background:#FBF6E9;border:1px solid #e3cf95;color:#5a4a1c;border-radius:12px;padding:6px 10px;margin:0 0 8px;line-height:1.4}
+.srcchip b{color:#3d3311}.srcchip em{font-style:normal;opacity:.8}
+body.dark .srcchip{background:#2c2818;border-color:#4a4127;color:#e3d5a6}body.dark .srcchip b{color:#f2e2b0}
+#babHead .srcchip{grid-column:1/-1;width:100%}
+.mtSrc{font-size:12px;opacity:.85;margin:0 0 4px;font-weight:600}
+.tzSrc{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px}
+.v23s .ver{font-size:11px;opacity:.7;margin-top:3px;font-weight:400}
+.daymini{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed #C9D1D6;border-radius:14px;padding:8px 12px;margin:4px 0 6px;font-size:13px;color:#4d5d62;background:transparent}
+.daymini .dmr{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--k2,#2E6B5E) calc(var(--p)*1%),#e3e8e6 0);flex:none;-webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+.daymini b{color:var(--k2,#2E6B5E)}.daymini .dms{margin-inline-start:auto;font-size:12.5px}
+body.dark .daymini{border-color:#2c3a36;color:#a7b4bb}
+
+.ildr{position:fixed;inset:0;z-index:100002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#173f36 0%,#2E6B5E 55%,#3F6E94 100%);color:#fff;font-family:"VLBn","Hind Siliguri",system-ui,sans-serif;transition:opacity .3s}
+.ildr.out{opacity:0;pointer-events:none}
+.ildr .ilg{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:2px solid #e2c77d;color:#f2db9f;font:700 30px "Scheherazade New","Amiri",serif;box-shadow:0 12px 28px rgba(0,0,0,.28);animation:ilPop .5s cubic-bezier(.2,.8,.2,1.2) both}
+.ildr .ilt{font-size:21px;font-weight:800;margin-top:6px}
+.ildr .ils{font-size:12.5px;opacity:.8;letter-spacing:.3px}
+.ildr .ilw{position:relative;height:44px;width:220px;margin-top:6px}
+.ildr .ilw span{position:absolute;inset:0;display:grid;place-items:center;font:400 28px "Scheherazade New","Amiri",serif;color:#fff;opacity:0;animation:ilWord 3.2s infinite}
+.ildr .ilw span:nth-child(2){animation-delay:.8s}.ildr .ilw span:nth-child(3){animation-delay:1.6s}.ildr .ilw span:nth-child(4){animation-delay:2.4s}
+.ildr .ilb{width:140px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.ildr .ilb i{display:block;height:100%;width:42%;border-radius:9px;background:#f2db9f;animation:ilRun 1s ease-in-out infinite}
+.ildr .ilm{font-size:12.5px;opacity:.85}
+@keyframes ilPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes ilRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes ilWord{0%{opacity:0;transform:translateY(10px)}6%,22%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.ildr *{animation:none!important}.ildr .ilw span:first-child{opacity:1}}
+</style>
 </head>
 <body>
+<div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:100001;background:radial-gradient(120% 80% at 50% 0%,#2f7a69 0%,#1b5245 45%,#0f3a30 100%);color:#fff;font-family:system-ui,sans-serif;transition:opacity .45s"><div style="position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden"><i style="display:block;height:100%;width:40%;border-radius:9px;background:#f2db9f;animation:bootRun 1s ease-in-out infinite"></i></div><div style="font-size:12px;opacity:.75">Arabic Verb Lab · সংস্করণ ৩.৮.৯</div></div><style>@keyframes bootRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}html{background:#0f3a30}</style></div>
+<script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.remove()},9000)</script>
 <canvas id="fx"></canvas>
 <header><div class="in">
   <button class="hb back" id="homeBtn" aria-label="ফিরে যান">‹</button>
@@ -1417,7 +1458,6 @@ html body #babs .crsrow .crs small{overflow-wrap:normal;word-break:keep-all}
 <nav class="bnav" id="bnav" aria-label="প্রধান মেনু">
   <button data-hp="home" data-en="Home"><i>🏠</i><span>হোম</span></button>
   <button data-hp="babs" data-en="Babs"><i>📚</i><span>বাব</span></button>
-  <button data-hp="types" data-en="Types"><i>🧱</i><span>প্রকার</span></button>
   <button data-hp="lessons" data-en="Lessons"><i>📗</i><span>পাঠ</span></button>
   <button data-hp="tools" data-en="Tools"><i>🧰</i><span>টুলস</span></button>
 </nav>
@@ -1456,7 +1496,7 @@ html body #babs .crsrow .crs small{overflow-wrap:normal;word-break:keep-all}
    <div id="vwarn"></div><button class="btn" id="vtest">▶ শুনে দেখুন</button>
   </details>
   <details class="sets"><summary>🏠 হোম পাতা</summary>
-   <div class="swgrid"><label class="sw"><input type="checkbox" data-h="last"><span>▶ শেষ যেখানে ছিলাম</span></label><label class="sw"><input type="checkbox" data-h="day"><span>🎯 দৈনিক লক্ষ্য</span></label><label class="sw"><input type="checkbox" data-h="vov"><span>✨ এই মুহূর্তের ফে'ল</span></label><label class="sw"><input type="checkbox" data-h="crs"><span>🎓 কোর্স বাছাই</span></label><label class="sw"><input type="checkbox" data-h="author"><span>✍️ লেখক-পরিচিতি</span></label></div>
+   <div class="swgrid"><label class="sw"><input type="checkbox" data-h="last"><span>▶ শেষ যেখানে ছিলাম</span></label><label class="sw"><input type="checkbox" data-h="day"><span>🎯 দৈনিক লক্ষ্য</span></label><label class="sw"><input type="checkbox" data-h="crs"><span>🎓 কোর্স বাছাই</span></label><label class="sw"><input type="checkbox" data-h="author"><span>✍️ লেখক-পরিচিতি</span></label></div>
    <div class="mini" style="margin:6px 0 2px">শর্টকাটের ক্রম (তীর চেপে সাজান):</div><div id="tileOrd"></div>
    <div style="margin-top:8px"><label>প্রতিদিন: <select id="goalSel" style="font-family:inherit;font-size:15px"><option value="5">৫টি ফে'ল</option><option value="10">১০টি ফে'ল</option><option value="20">২০টি ফে'ল</option><option value="30">৩০টি ফে'ল</option></select></label></div>
   </details>
@@ -2386,8 +2426,8 @@ function setColors(b){const B=BABS[b]||{c:"#2E6B5E",cl:"#EAF4F0"};document.docum
 let HP="home";try{HP=localStorage.getItem("vlabhp")||"home"}catch(e){}
 function showPg(pg,quiet){HP=pg;try{localStorage.setItem("vlabhp",pg)}catch(e){}
   document.querySelectorAll("#babs .hpg").forEach(e=>e.hidden=e.dataset.pg!==pg);$("home").dataset.pg=pg;
-  document.querySelectorAll("#bnav [data-hp]").forEach(b=>b.classList.toggle("on",!$("home").hidden&&b.dataset.hp===pg));
-  const TT={home:CRS[COURSE].ic+" "+CRS[COURSE].t,babs:"বাব অনুযায়ী ফে'ল",types:"ফে'লের প্রকার অনুযায়ী",lessons:"পাঠ অনুযায়ী ফে'ল",tools:"অনুশীলন ও টুলস"};$("apptitle").textContent=TT[pg]||"";
+  document.querySelectorAll("#bnav [data-hp]").forEach(b=>b.classList.toggle("on",!$("home").hidden&&(b.dataset.hp===pg||(pg==="types"&&b.dataset.hp==="babs"))));
+  const TT={home:CRS[COURSE].ic+" "+CRS[COURSE].t,babs:"বাব ও প্রকার",types:"বাব ও প্রকার",lessons:"পাঠ অনুযায়ী ফে'ল",tools:"অনুশীলন ও টুলস"};$("apptitle").textContent=TT[pg]||"";
   document.body.classList.toggle("inbab",$("home").hidden);document.body.classList.toggle("sub",pg!=="home");if(!quiet)scrollTo(0,0)}
 function goHome(pg){detailMode=false;trainingMode=false;document.body.classList.remove("verb-detail");stopSpeak();stopTimer();bab=0;setColors(0);$("home").hidden=false;$("bab").hidden=true;if(pg)HP=pg;renderHome();scrollTo(0,0)}
 $("homeBtn").onclick=()=>{sfx("pop");if(!$("home").hidden&&HP!=="home"){showPg("home");return}goHome()};$("brand").onclick=()=>{sfx("pop");goHome("home")};
@@ -2396,8 +2436,13 @@ $("stars").textContent=""+S.stars;
 const HERO=[["#21564b","#2E6B5E","#3F6E94"],["#3d2a6e","#6E54B0","#B23A6B"],["#7a3b12","#C9772A","#C8A24A"],["#123c5a","#3F6E94","#2E6B5E"],["#5a1a3b","#B23A6B","#6E54B0"]];
 const GREET=["আজ কোন ফে'লটা জয় করবেন? 💪","প্রতিবার নতুন প্রশ্ন, নতুন খেলা! 🎲","হরকত ছাড়া পড়তে পারলেই আসল দক্ষতা! 🧩","একটু একটু করে প্রতিদিন — ইনশাআল্লাহ সফল হবেন 🌱","বাব চিনুন, রূপ বানান, অর্থ বলুন! 🚀"];
 function heroVary(){{const BN=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);const nb=new Set(VERBS.map(v=>v.b)).size;$("hcount").textContent=BN(VERBS.length);$("hcrs").textContent=CRS[COURSE].ic+" "+CRS[COURSE].t+" · "+BN(nb)+"টি বাব";try{$("htypes").textContent=["সহীহ",...VT.filter((T,t)=>VERBS.some(v=>vTypes(v).includes(t))).map(T=>T.bn)].join(", ")}catch(e){}}const h=(CTHEME[COURSE]||pick(HERO));const e=document.querySelector(".hero");e.style.background=`linear-gradient(135deg,${h[0]} 0%,${h[1]} 45%,${h[2]} 100%)`;
-  const v=pick(VERBS);$("vov").innerHTML=`${HASPIC(v)?`<img loading="lazy" decoding="async" src="${IMG(v)}">`:`<span class="vovw ar">${v.p}</span>`}<div><small>🎯 এই মুহূর্তের ফে'ল · ${GREET[Math.floor(Math.random()*GREET.length)]}</small><div class="ar" style="font-size:28px">${v.p} – ${v.u}</div><div>${v.bn} · ${BABS[v.b].bn}</div></div>`;
+  return;const v=pick(VERBS);$("vov").innerHTML=`${HASPIC(v)?`<img loading="lazy" decoding="async" src="${IMG(v)}">`:`<span class="vovw ar">${v.p}</span>`}<div><small>🎯 এই মুহূর্তের ফে'ল · ${GREET[Math.floor(Math.random()*GREET.length)]}</small><div class="ar" style="font-size:28px">${v.p} – ${v.u}</div><div>${v.bn} · ${BABS[v.b].bn}</div></div>`;
   $("vov").onclick=()=>{sfx("pop");speak(saghir(v))};}
+function SEGH(pg){return `<div class="pgseg" role="tablist" aria-label="বাব ও প্রকার"><button type="button" role="tab" data-go="babs" aria-selected="${pg==="babs"}" class="${pg==="babs"?"on":""}">📚 বাব অনুযায়ী</button><button type="button" role="tab" data-go="types" aria-selected="${pg==="types"}" class="${pg==="types"?"on":""}">🧱 ফে'লের প্রকার অনুযায়ী</button></div>`}
+function srcTxt(){return `${CRS[COURSE].ic} ${CRS[COURSE].t}${COURSE==="all"?" — সব বই মিলিয়ে":""}`}
+function srcChip(extra){return `<div class="srcchip"><span>📚 প্রশ্ন ও ফে'ল আসছে:</span><b>${srcTxt()}</b>${extra?`<em>${extra}</em>`:""}</div>`}
+function dayMini(){const BN=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);let g=10,c=0,st=0;try{g=goal();c=(DAY[today()]||[]).length;st=streak()}catch(e){}const pct=Math.min(100,Math.round(c/g*100));
+  return `<div class="daymini" title="দৈনিক লক্ষ্য"><span class="dmr" style="--p:${pct}"></span><span class="dmt">🎯 আজ <b>${BN(c)}/${BN(g)}</b> ফে'ল</span><span class="dms">🔥 ${BN(st)} দিনের ধারা</span></div>`}
 function renderHome(){
   const seenCount=b=>VERBS.filter((v,i)=>v.b===b&&S.seen[i]).length;
   const card=(B,b)=>{const n=VERBS.filter(v=>v.b===b).length,s=seenCount(b);
@@ -2412,8 +2457,8 @@ function renderHome(){
   const CSH={aj:"আরবি ভাষা পাঠ",md:"মদীনা রিডার (বই ১–৮)",bd:"ছবি দেখে আরবি শিখি",qr:"কুরআনের ফে'ল",sr:"সীরাতুন নবী ﷺ",fq:"ফিকহের ফে'ল",all:"সব ফে'ল একসাথে"};
   const CGRP=[["পাঠ্যবই","ধাপে ধাপে",["aj","md","bd"]],["কুরআন ও শরয়ী গ্রন্থ","মূল পাঠ থেকে",["qr","sr","fq"]],["একসাথে","সব বই মিলিয়ে",["all"]]];
   const ccnt=k=>BN(k==="all"?ALLV.length:ALLV.filter(v=>v.cs.includes(k)).length);
-  const crs=`<div class="sech">🎓 কোর্স বেছে নিন</div><div class="crsg" role="radiogroup" aria-label="কোর্স বাছাই"><div class="cgnow"><span>এখন পড়ছেন</span><b>${CRS[COURSE].ic} ${CSH[COURSE]||CRS[COURSE].t}</b><em>${ccnt(COURSE)}টি ফে'ল</em></div>${CGRP.map(([g,gs,ks])=>`<div class="cgrp"><div class="cgl">${g}<small>${gs}</small></div><div class="cgch">${ks.filter(k=>CRS[k]).map(k=>`<button type="button" class="crs2${k===COURSE?" on":""}" data-c="${k}" role="radio" aria-checked="${k===COURSE}" title="${CRS[k].d}" style="--cc:${(CTHEME[k]||CTHEME.aj)[1]};--cl:${(CTHEME[k]||CTHEME.aj)[3]}"><span class="ic">${CRS[k].ic}</span><span class="tx"><b>${CSH[k]||CRS[k].t}</b><small>${ccnt(k)}টি ফে'ল</small></span>${k===COURSE?`<i class="ok">✓ চালু</i>`:""}</button>`).join("")}</div></div>`).join("")}<div class="cgnote">🔒 প্রতিটি কোর্সের অগ্রগতি, তারকা, কুইজ ও পরীক্ষার ফল আলাদা থাকে — এক কোর্সের প্রশ্ন অন্য কোর্সে মিশে যায় না। সব বই মিলিয়ে অনুশীলন করতে «সব ফে'ল একসাথে» বেছে নিন।</div></div>
-    <section class="course-guide" aria-label="নির্বাচিত কোর্স"><div><h2>${CRS[COURSE].t}</h2><p>${CRS[COURSE].guide}</p></div><button type="button" class="btn" data-go="${CRS[COURSE].page}">${CRS[COURSE].action} →</button></section>`;
+  const crs=`<div class="sech">🎓 কোর্স বেছে নিন</div><div class="crsg" role="radiogroup" aria-label="কোর্স বাছাই"><div class="cgnow"><span>এখন পড়ছেন</span><b>${CRS[COURSE].ic} ${CSH[COURSE]||CRS[COURSE].t}</b><em>${ccnt(COURSE)}টি ফে'ল</em><button type="button" class="cgo" data-go="${CRS[COURSE].page}">${CRS[COURSE].action} →</button></div>${CGRP.map(([g,gs,ks])=>`<div class="cgrp"><div class="cgl">${g}<small>${gs}</small></div><div class="cgch">${ks.filter(k=>CRS[k]).map(k=>`<button type="button" class="crs2${k===COURSE?" on":""}" data-c="${k}" role="radio" aria-checked="${k===COURSE}" title="${CRS[k].d}" style="--cc:${(CTHEME[k]||CTHEME.aj)[1]};--cl:${(CTHEME[k]||CTHEME.aj)[3]}"><span class="ic">${CRS[k].ic}</span><span class="tx"><b>${CSH[k]||CRS[k].t}</b><small>${ccnt(k)}টি ফে'ল</small></span>${k===COURSE?`<i class="ok">✓ চালু</i>`:""}</button>`).join("")}</div></div>`).join("")}<div class="cgnote">🔒 প্রতিটি কোর্সের অগ্রগতি ও কুইজ আলাদা — প্রশ্ন এক কোর্স থেকে আরেক কোর্সে মেশে না।</div></div>
+`;
   let lsn="";if(COURSE==="md"){const L={};VERBS.forEach((v,i)=>(v.ml||[]).forEach(c=>{(L[c]=L[c]||[]).push(i)}));
     {const bks=[...new Set(Object.keys(L).map(c=>Math.floor(c/1000)))].sort((a,b)=>a-b);let LB=1;try{LB=+localStorage.getItem("vlablb")||bks[0]}catch(e){}if(!bks.includes(LB))LB=bks[0];
     lsn=`<div class="sech">📗 পাঠ অনুযায়ী — মদীনা আরাবিক রিডার</div><div class="bkchips">${bks.map(k=>`<button class="chip ${k===LB?"on":""}" data-bk="${k}">বই ${BN(k)}</button>`).join("")}</div>`+bks.map(k=>`<div class="lsnrow" data-book="${k}" ${k===LB?"":"hidden"}>${Object.keys(L).map(Number).filter(c=>Math.floor(c/1000)===k).sort((a,b)=>a-b).map(c=>{const s2=L[c].filter(i=>S.seen[i]).length;return `<button class="lsn" data-b="${c}"><b>${LSN(c)}</b><small>${BN(L[c].length)}টি ফে'ল</small><div class="prog"><i style="width:${Math.round(s2/L[c].length*100)}%"></i></div></button>`}).join("")}</div>`).join("")}}
@@ -2428,19 +2473,18 @@ function renderHome(){
     <button class="qtile wide" data-b="99" style="--c:#C8A24A"><i>🎲</i><b>দ্রুত অনুশীলন শুরু করুন</b><small>${CRS[COURSE].t} — সব ফে'ল মিশিয়ে</small></button>
     <button class="qtile wide" data-tree="1" style="--c:#4f8a6f"><i>🌳</i><b>শব্দবৃক্ষ — শব্দ পরিবার</b><small>এক ধাতু থেকে ফে'ল, মাসদার, ইসমে ফায়েল-মাফউল ও প্রচলিত শব্দ</small></button>
     <button class="qtile wide" data-bdopen="" style="--c:#a8741a"><i>📒</i><b>ছবি দেখে আরবি শিখি</b><small>১০ অধ্যায় · ছবি, উচ্চারণ, খেলা ও পরীক্ষা</small></button>
-     <button class="qtile wide ismtile" data-ismopen="1" style="--c:#3F6E94"><i class="ismic">اِسْم</i><b>আরবি ইসম ল্যাব</b><small>ইসম, হরফ ও শরয়ী পরিভাষা — আরবি ভাষা পাঠ, মদীনা আরবি (৩ খণ্ড), ফিকহ ও সীরাত · বই বেছে বা সব বইয়ে খুঁজুন</small></button>
   </div>`;
   const lsnBd=(()=>{const L={};VERBS.forEach((v,i)=>(v.bl||[]).forEach(c=>{(L[c]=L[c]||[]).push(i)}));return `<div class="sech">📒 ছবি দেখে আরবি শিখি — অধ্যায়ভিত্তিক ফে'ল অনুশীলন</div><div class="lsnrow">${Object.keys(L).map(Number).sort((a,b)=>a-b).map(c=>{const s2=L[c].filter(i=>S.seen[i]).length;return `<button class="lsn" data-b="${9000+c}"><b>${LSN(9000+c)}</b><small>${BN(L[c].length)}টি ফে'ল</small><div class="prog"><i style="width:${Math.round(s2/L[c].length*100)}%"></i></div></button>`}).join("")}</div>`})();
   const lsnQr=COURSE!=="qr"?"":(()=>{const n=Math.ceil(VERBS.length/50);let h=`<div class="sech">📙 কুরআনের ফে'ল — ব্যবহারের সংখ্যা অনুযায়ী স্তর</div><div class="mini" style="margin:0 2px 8px">প্রতি স্তরে ৫০টি ফে'ল; প্রথম স্তরে কুরআনে সবচেয়ে বেশি আসা ফে'লগুলো। তালিকার উৎস: Quranic Arabic Corpus (corpus.quran.com) — QURAN-NLP ডেটাসেটের মাধ্যমে।</div><div class="lsnrow">`;for(let k=0;k<n;k++){const L=VERBS.map((v,i)=>i).filter(i=>Math.floor(i/50)===k);const s2=L.filter(i=>S.seen[i]).length;const f1=VERBS[L[0]].qf||0,f2=VERBS[L[L.length-1]].qf||0;h+=`<button class="lsn" data-b="${20000+k}"><b>${LSN(20000+k)}</b><small>${BNd(L.length)}টি ফে'ল · কুরআনে ${BNd(f2)}–${BNd(f1)} বার</small><div class="prog"><i style="width:${Math.round(s2/L.length*100)}%"></i></div></button>`}return h+`</div>`})();
   const lsnSr=COURSE!=="sr"?"":(()=>{const L={};VERBS.forEach((v,i)=>(v.sl||[]).forEach(c=>{(L[c]=L[c]||[]).push(i)}));let h=`<div class="sech">📜 সীরাতুন নবী ﷺ — অধ্যায়ভিত্তিক ফে'ল</div><div class="mini" style="margin:0 2px 8px">উৎস: আহমাদ নাজীব, «আস-সীরাতুন নাবাবিয়্যাহ» (তিন খণ্ড একত্রে)। প্রতিটি অধ্যায়ে সেই অধ্যায়ে আসা ফে'লগুলো গ্রন্থের ক্রমে সাজানো; প্রতিটির সঙ্গে গ্রন্থের বাক্য ও বাংলা অনুবাদ।</div><div class="lsnrow">`;SRCH.forEach(([n,ar,bn])=>{const l=L[n]||[];if(!l.length)return;const s2=l.filter(i=>S.seen[i]).length;h+=`<button class="lsn" data-b="${30000+n}"><b>${LSN(30000+n)} · ${bn}</b><small><span class="ar" dir="rtl">${ar}</span> · ${BNd(l.length)}টি ফে'ল</small><div class="prog"><i style="width:${Math.round(s2/l.length*100)}%"></i></div></button>`});return h+`</div>`})();
   const lsnFq=COURSE!=="fq"?"":(()=>{const L={};VERBS.forEach((v,i)=>(v.fl||[]).forEach(c=>{(L[c]=L[c]||[]).push(i)}));let h=`<div class="sech">⚖️ ফিকহের ফে'ল — অধ্যায়ভিত্তিক</div><div class="mini" style="margin:0 2px 8px">উৎস: «أَدِلَّةُ الطَّلَبَةِ عَلَى وَسِيلَةِ الطَّلَبِ» — মূল: আবু বকর ইবনে মুহাম্মাদ আল-মুল্লা আল-আহসাঈ আল-হানাফী; দলিল সংযোজন: ড. সালাহ আবুল হাজ্জ। প্রতিটি অধ্যায়ে সেই অধ্যায়ে আসা ফে'লগুলো গ্রন্থের ক্রমে সাজানো; প্রতিটির সঙ্গে গ্রন্থের বাক্য ও বাংলা অনুবাদ।</div><div class="lsnrow">`;FQCH.forEach(([n,ar,bn])=>{const l=L[n]||[];if(!l.length)return;const s2=l.filter(i=>S.seen[i]).length;h+=`<button class="lsn" data-b="${40000+n}"><b>${LSN(40000+n)} · ${bn}</b><small><span class="ar" dir="rtl">${ar}</span> · ${BNd(l.length)}টি ফে'ল</small><div class="prog"><i style="width:${Math.round(s2/l.length*100)}%"></i></div></button>`});return h+`</div>`})();
   const lsnPg=COURSE==="fq"?lsnFq:COURSE==="sr"?lsnSr:COURSE==="qr"?lsnQr:COURSE==="bd"?lsnBd:COURSE==="md"?(lsn||`<div class="empty">এখনো কোনো পাঠ নেই</div>`):`<div class="sech">📗 পাঠ অনুযায়ী</div><div class="empty">বইয়ের পাঠ বা অধ্যায় ধরে পড়তে নিচের একটি বই খুলুন। কুরআনের ফে’ল ব্যবহারের হার অনুযায়ী স্তরে সাজানো আছে।<br><button class="btn" data-c="md">📗 মদীনা কোর্স খুলুন</button> <button class="btn" data-c="bd">📒 ছবি দেখে আরবি শিখি</button> <button class="btn" data-c="qr">কুরআনের ফে’ল</button> <button class="btn" data-c="sr">📜 সীরাতুন নবী ﷺ</button> <button class="btn" data-c="fq">⚖️ ফিকহের ফে'ল</button></div>`;
-  $("babs").innerHTML=`<div class="hpg" data-pg="home"><button class="homesr" id="homeSrch"><i>🔍</i>ফে'ল খুঁজুন — আরবি, বাংলা বা ইংরেজিতে</button>${PREF.home.last?lastCard():""}${PREF.home.day?dayCard():""}${srsCard()}${PREF.home.crs?crs:""}${quick}</div>`+
-   `<div class="hpg" data-pg="babs">`+((gM.length?`<div class="sech"><span class="ar">اَلثُّلَاثِيُّ الْمُجَرَّدُ</span> · সুলাসি মুজাররাদ — ${BN(gM.length)} বাব</div>`+gM.map(b=>card(BABS[b],b)).join(""):"")+
+  $("babs").innerHTML=`<div class="hpg" data-pg="home"><button class="homesr" id="homeSrch"><i>🔍</i>ফে'ল খুঁজুন — আরবি, বাংলা বা ইংরেজিতে</button>${PREF.home.last?lastCard():""}${srsCard()}${PREF.home.crs?crs:""}${quick}${PREF.home.day?dayMini():""}</div>`+
+   `<div class="hpg" data-pg="babs">${SEGH("babs")}`+((gM.length?`<div class="sech"><span class="ar">اَلثُّلَاثِيُّ الْمُجَرَّدُ</span> · সুলাসি মুজাররাদ — ${BN(gM.length)} বাব</div>`+gM.map(b=>card(BABS[b],b)).join(""):"")+
     (PREF.level==="new"&&!window._moreBabs?`<button class="homesr morebabs" id="moreBabs"><i>➕</i>আরও বাব দেখুন — মাযীদ ফীহ ও রুবাঈ (আগে মুজাররাদ ভালো করে শিখুন)</button>`:"")+
     (gZ.length&&!(PREF.level==="new"&&!window._moreBabs)?`<div class="sech"><span class="ar">اَلثُّلَاثِيُّ الْمَزِيدُ فِيهِ</span> · সুলাসি মাযীদ ফীহ — ${BN(gZ.length)} বাব</div>`+gZ.map(b=>card(BABS[b],b)).join(""):"")+
     (gR.length&&!(PREF.level==="new"&&!window._moreBabs)?`<div class="sech"><span class="ar">اَلرُّبَاعِيُّ</span> · রুবাঈ (চার অক্ষরী) — ${BN(gR.length)} বাব</div>`+gR.map(b=>card(BABS[b],b)).join(""):""))+`</div>`+
-   `<div class="hpg" data-pg="types">`+`<div class="sech">🧱 ফে'লের প্রকার অনুযায়ী (বাব ভিত্তিক) — মু'তাল, মাহমূয ও মুদাআফ</div>`+VT.map((T,t)=>{const bs=babsOfT(t),n=VERBS.filter(v=>vTypes(v).includes(t)).length;if(!n)return"";
+   `<div class="hpg" data-pg="types">${SEGH("types")}<p class="pgsub">মু'তাল, মাহমূয ও মুদাআফ — প্রকার বেছে নিয়ে বাব অনুযায়ী ফে'ল দেখুন</p>`+VT.map((T,t)=>{const bs=babsOfT(t),n=VERBS.filter(v=>vTypes(v).includes(t)).length;if(!n)return"";
       return `<div class="tcard" style="--c:${T.c}"><button class="tchd" data-b="${300+t*25}"><span class="ic">${T.ic}</span><div><b>${T.bn} <span class="ar">(${T.ar})</span></b><div class="ct">${T.d} · ${BN(n)}টি ফে'ল · তা'লীলের নিয়মসহ</div></div></button>
        <div class="tbchips">${bs.map(([x,c])=>`<button class="chip" data-b="${300+t*25+x}" title="${BABS[x].bn}">${BABS[x].key.split(" ")[0]} <small>${BN(c)}</small></button>`).join("")}</div></div>`}).join("")+`</div>`+
    `<div class="hpg" data-pg="lessons">${lsnPg}${bdLessonsHTML()}</div>`+
@@ -2498,6 +2542,7 @@ function openBab(b, mode){
   else if(b>=9000){const C=BDCH.find(x=>x[0]===b-9000)||[0,"",""];$("babHead").innerHTML=`<div class="pat ar">تَعَلَّمِ الْعَرَبِيَّةَ بِالصُّوَرِ — ${C[1]}</div><div class="inf"><h2>📒 ${LSN(b)}</h2><p>${C[2]} — এই অধ্যায়ে আসা ${String(list.length).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d])}টি ফে'ল: বাব, রূপ, তাসরীফ ও অনুশীলন।</p><button class="btn" id="bdOpenCh">📒 «ছবি দেখে আরবি শিখি»-তে এই অধ্যায় খুলুন</button></div>`;$("bdOpenCh").onclick=()=>openBidaya(b-9000)}
   else if(b>=1000)$("babHead").innerHTML=`<div class="pat ar">مَدِينَةُ — دُرُوسُ اللُّغَةِ الْعَرَبِيَّةِ</div><div class="inf"><h2>📗 ${LSN(b)}</h2><p>মদীনা আরাবিক রিডারের এই পাঠে আসা ${BNd(list.length)}টি ফে'ল — বাব, রূপ, তাসরীফ ও অনুশীলন।</p></div>`;
   else $("babHead").innerHTML=`<div class="pat ar">فَعَلَ · أَفْعَلَ · فَاعَلَ · فَعَّلَ · اِفْتَعَلَ · اِسْتَفْعَلَ</div><div class="inf"><h2>🎲 মিশ্র চ্যালেঞ্জ</h2><p>${CRS[COURSE].t} — সব বাবের ${BNd(list.length)}টি ফে'ল একসাথে — শেখা, রিভিশন, বহছ-সিগাহ আর “কোন বাব?” চ্যালেঞ্জ।</p></div>`;
+  try{$("babHead").insertAdjacentHTML("afterbegin",srcChip())}catch(e){}
   $("apptitle").textContent=(($("babHead").querySelector("h2")||{}).textContent||"").replace(/^\d+\.\s*/,"");
   tab=trainingMode?"practice":"learn";if(!detailMode){renderTabs();render();scrollTo(0,0);}
 }
@@ -4391,10 +4436,13 @@ function closeBidaya(fromBtn){const o=document.getElementById("bdov");if(!o||o.h
 addEventListener("keydown",e=>{if(e.key==="Escape")closeBidaya(true)});
 function bdLessonsHTML(){const BN=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   return `<div class="sech">📒 ছবি দেখে আরবি শিখি — ১০টি অধ্যায়</div><div class="bdgrid">`+BDCH.map(([n,a,b])=>`<button class="bdch" data-bdch="${n}"><span class="no">${n===10?"📝":BN(n)}</span><span class="ar">${a}</span><small>${b}</small></button>`).join("")+`</div>`}
+function ismLd(){let d=document.getElementById("ismld");if(!d){d=document.createElement("div");d.id="ismld";d.className="ildr";d.setAttribute("aria-label","আরবি ইসম ল্যাব খোলা হচ্ছে");d.innerHTML='<div class="ilg">اِسْم</div><div class="ilt">আরবি ইসম ল্যাব</div><div class="ils">ইসম · হরফ · শরয়ী পরিভাষা</div><div class="ilw"><span>كِتَابٌ ← كُتُبٌ</span><span>مَسْجِدٌ ← مَسَاجِدُ</span><span>طَالِبٌ ← طُلَّابٌ</span><span>صَلَاةٌ ← صَلَوَاتٌ</span></div><div class="ilb"><i></i></div><div class="ilm">শব্দভান্ডার সাজানো হচ্ছে…</div>';document.body.appendChild(d)}d.classList.remove("out");return d}
+function ismLdOff(){const d=document.getElementById("ismld");if(d){d.classList.add("out");setTimeout(()=>d.remove(),320)}}
+addEventListener("pageshow",()=>{const d=document.getElementById("ismld");if(d)d.remove()});
 function openIsm(focus){try{sfx&&sfx("pop")}catch(e){}
-  if(window.ISM_HTML){let o=document.getElementById("ismov");if(!o){o=document.createElement("div");o.id="ismov";o.innerHTML='<iframe id="ismfr" title="আরবি ইসম ল্যাব"></iframe>';document.body.appendChild(o);document.getElementById("ismfr").srcdoc=window.ISM_HTML}o.hidden=false;document.body.classList.add("bdopen");if(focus)setTimeout(()=>{try{const f=document.getElementById("ismfr");f.contentWindow.postMessage({ismFocus:1},"*")}catch(e){}},400);return}
+  if(window.ISM_HTML){let o=document.getElementById("ismov");if(!o){ismLd();o=document.createElement("div");o.id="ismov";o.innerHTML='<iframe id="ismfr" title="আরবি ইসম ল্যাব"></iframe>';document.body.appendChild(o);const fr=document.getElementById("ismfr");fr.addEventListener("load",()=>setTimeout(ismLdOff,120),{once:true});setTimeout(ismLdOff,6000);fr.srcdoc=window.ISM_HTML}o.hidden=false;document.body.classList.add("bdopen");if(focus)setTimeout(()=>{try{const f=document.getElementById("ismfr");f.contentWindow.postMessage({ismFocus:1},"*")}catch(e){}},400);return}
   try{sessionStorage.setItem("avlFromApp","1");sessionStorage.setItem("avlY",String(window.scrollY||0))}catch(e){}
-  try{loaderShow("আরবি ইসম ল্যাব — খোলা হচ্ছে…",true)}catch(e){}
+  ismLd();
   setTimeout(()=>{location.href="ism/index.html?from=app"+(focus?"&focus=1":"")},30)}
 function closeIsm(){const o=document.getElementById("ismov");if(!o)return;o.hidden=true;document.body.classList.remove("bdopen");try{document.getElementById("ismfr").contentWindow.speechSynthesis.cancel()}catch(e){}}
 addEventListener("message",e=>{if(e.data&&e.data.ismClose)closeIsm()});
@@ -5170,8 +5218,9 @@ var q=Q[k],D=k===1?3.6:2.8;
 var sp=document.createElement("div");sp.className="v23s";sp.setAttribute("role","dialog");sp.setAttribute("aria-label","Arabic Verb Lab");sp.style.setProperty("--d",D+"s");
 sp.innerHTML='<div class="sk">চাপুন ›</div><div class="lg">فِعْل</div><div class="tt">Arabic Verb Lab</div><div class="ta" dir="rtl">مُخْتَبَرُ الْأَفْعَالِ الْعَرَبِيَّةِ</div>'+
  '<div class="bx"><span class="lb">'+q.lb+'</span><span class="ar" dir="rtl">'+q.ar+'</span><span class="bn">'+q.bn+'</span><span class="src">— '+q.src+'</span></div>'+
- '<div class="bar"><i></i></div><div class="by"><b>শরীফুল ইসলাম সজীব</b><br>সহকারী শিক্ষক (আরবী)</div>';
+ '<div class="bar"><i></i></div><div class="by"><b>শরীফুল ইসলাম সজীব</b><br>সহকারী শিক্ষক (আরবী)<div class="ver">সংস্করণ ৩.৮.৯</div></div>';
 document.body.appendChild(sp);
+(function(){var b=document.getElementById("boot");if(b){b.style.opacity="0";setTimeout(function(){b.remove()},380)}try{document.documentElement.style.background=""}catch(e){}})();
 var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},520)}
 sp.addEventListener("click",hide);setTimeout(hide,D*1000+150);
 /* ---------- ছোটদের লোডার ---------- */
@@ -5475,7 +5524,7 @@ window.openMT=function(pre){
   const types=["mean","form","babq","sigha","bahth","fill","listen","build",...(COURSE==="bd"?["pic"]:[])];
   const ty=SET.ty&&SET.ty.length?SET.ty:DEF;
   const H=hist(),best=H.reduce((a,x)=>Math.max(a,x.p),0);
-  modal(`<div class="mtSet"><h3>📝 মক টেস্ট — নিজেকে যাচাই করুন</h3><p class="mini">পরীক্ষার মতো করে প্রশ্নের উত্তর দিন। শেষে নম্বর, গ্রেড, কোন বাবে ও কোন ধরনে দুর্বল তার বিশ্লেষণ আর সব ভুলের সঠিক উত্তর দেখাবে। ফলাফল প্রিন্ট/PDF করা যাবে।</p>
+  modal(`<div class="mtSet"><h3>📝 মক টেস্ট — নিজেকে যাচাই করুন</h3><div class="srcchip"><span>📚 প্রশ্ন আসবে:</span><b>${srcTxt()}</b></div><p class="mini">পরীক্ষার মতো করে প্রশ্নের উত্তর দিন। শেষে নম্বর, গ্রেড, কোন বাবে ও কোন ধরনে দুর্বল তার বিশ্লেষণ আর সব ভুলের সঠিক উত্তর দেখাবে। ফলাফল প্রিন্ট/PDF করা যাবে।</p>
    <h4>📚 কোন বাব থেকে?</h4><select id="mtScope"><option value="c">✅ আমার বাছাই করা বাব</option><option value="99">সব বাব</option><option value="m">মুজাররাদ</option><option value="z">মাযীদ ও রুবাঈ</option>${cbAvail().map(b=>`<option value="${b}">${BNd(b)}. ${BABS[b].bn} — ${BABS[b].key}</option>`).join("")}${Object.keys(S.miss||{}).length?`<option value="98">📕 আমার ভুলের খাতা</option>`:""}</select><div id="mtCB">${cbSumHTML()}</div>
    <h4>🔢 প্রশ্ন সংখ্যা</h4><div class="seg2">${[10,20,30,40,50,75,100].map(n=>`<button type="button" class="chip mtN ${n===SET.n?"on":""}" data-n="${n}">${BNd(n)}</button>`).join("")}</div>
    <h4>⏱ সময়</h4><div class="seg2">${[["none","সময় ছাড়া"],["q","প্রতি প্রশ্নে ৩০ সেকেন্ড"],["t","পূর্ণ পরীক্ষা (গড়ে ৪৫ সে./প্রশ্ন)"]].map(([k,t])=>`<button type="button" class="chip mtTmB ${k===SET.tm?"on":""}" data-k="${k}">${t}</button>`).join("")}</div>
@@ -5510,7 +5559,7 @@ function timeoutQ(){if(MT.mode==="learn"){if(MT.ans[MT.cur]==null){MT.ans[MT.cur
 function next(){if(MT.cur<MT.Q.length-1){MT.cur++;if(MT.tm==="q")MT.left=30;draw();if(MT.tm==="q")tick()}else finish()}
 function draw(){const o=$("mtOv"),q=MT.Q[MT.cur],N=MT.Q.length,a=MT.ans[MT.cur],nA=MT.ans.filter(x=>x!=null).length,learn=MT.mode==="learn",locked=learn&&a!=null;
   const cls=q.bn||q.bnS||q.all?"bn":"ar";
-  o.innerHTML=`<div class="mtTop"><div class="mtRow"><b>📝 মক টেস্ট · ${MT.name||""}</b>${MT.tm!=="none"?`<span class="mtTm">⏱ ${fmt(MT.left)}</span>`:""}<button type="button" class="mtX" data-mt="x">✕</button></div><div class="mtBar"><i style="width:${Math.round((learn?MT.cur+(a!=null?1:0):nA)/N*100)}%"></i></div></div>
+  o.innerHTML=`<div class="mtTop"><div class="mtSrc">📚 ${srcTxt()}</div><div class="mtRow"><b>📝 মক টেস্ট · ${MT.name||""}</b>${MT.tm!=="none"?`<span class="mtTm">⏱ ${fmt(MT.left)}</span>`:""}<button type="button" class="mtX" data-mt="x">✕</button></div><div class="mtBar"><i style="width:${Math.round((learn?MT.cur+(a!=null?1:0):nA)/N*100)}%"></i></div></div>
   <div class="mtBody"><div class="mtCard"><div class="mtNo"><span>প্রশ্ন ${BNd(MT.cur+1)} / ${BNd(N)}</span><small>${TYN[q.type]||""}</small></div>${q.html}</div>
   <div class="mtOpts">${q.opts.map((x,k)=>{let c="";if(locked){if(q.ans.includes(x))c="ok";else if(x===a)c="no"}else if(x===a)c="sel";return `<button type="button" class="mtO ${cls} ${c}" data-o="${encodeURIComponent(x)}"><span class="kk">${BNd(k+1)}</span>${q.all?`<span class="ar">${x}</span>`:x}</button>`}).join("")}</div>
   <div class="mtFb" id="mtFb">${locked?fbTxt(q,a):""}</div>
@@ -5814,7 +5863,7 @@ body.dark .myex{background:#1f2d29;border-color:#2e4a42}
  const scopeTxt=()=>cbSel().length?`আমার বাব: ${cbNames()} · ${BNd(cbCount())}টি ফে'ল`:`সব ফে'ল · ${BNd(VERBS.length)}টি (নির্দিষ্ট বাব নিতে «বাছাই» চাপুন)`;
  function hubHTML(){const H=(window.MThist?MThist():[]);const best=H.reduce((a,x)=>Math.max(a,x.p),0),last=H[0];
   const C=(k,ic,t,sub,g,sh,w)=>`<button type="button" class="tzC ${w?"wide":""}" data-tz="${k}" style="--g:${g};--s:${sh}">${w?`<i>${ic}</i><span><b>${t}</b><small>${sub}</small></span>`:`<i>${ic}</i><b>${t}</b><small>${sub}</small>`}</button>`;
-  return `<div class="tzHero"><h2>🏆 পরীক্ষা ও কুইজ</h2><p>নিজেকে যাচাই করুন — যত বেশি পরীক্ষা, তত মজবুত শেখা!</p>
+  return `<div class="tzHero"><h2>🏆 পরীক্ষা ও কুইজ</h2><p>নিজেকে যাচাই করুন — যত বেশি পরীক্ষা, তত মজবুত শেখা!</p><div class="tzSrc">📚 প্রশ্ন আসবে: <b>${srcTxt()}</b></div>
    <div class="tzStats"><div><b>${BNd(H.length)}</b>মোট পরীক্ষা</div><div><b>${H.length?BNd(best)+"%":"—"}</b>সর্বোচ্চ</div><div><b>${last?BNd(last.p)+"%":"—"}</b>শেষবার</div></div></div>
    <div class="tzBar cbBarTz"><span class="ic">📚</span><span class="tx"><b>কোন বাব থেকে</b><small>${scopeTxt()}</small></span><button type="button" data-cbopen="1">বাছাই</button></div>
    ${stuBar()}

@@ -157,9 +157,25 @@ html.dark .rules h4{color:#7cc7b3}
 .rules .ar{font-size:20px}
 .foot{color:var(--mute);font-size:12px;text-align:center;margin-top:18px}
 @media(max-width:520px){.list{grid-template-columns:1fr}.hero .w{font-size:38px}td .ar{font-size:19px}th,td{padding:6px 4px}}
+.ildr{position:fixed;inset:0;z-index:100002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#173f36 0%,#2E6B5E 55%,#3F6E94 100%);color:#fff;font-family:"VLBn","Hind Siliguri",system-ui,sans-serif;transition:opacity .3s}
+.ildr.out{opacity:0;pointer-events:none}
+.ildr .ilg{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:2px solid #e2c77d;color:#f2db9f;font:700 30px "Scheherazade New","Amiri",serif;box-shadow:0 12px 28px rgba(0,0,0,.28);animation:ilPop .5s cubic-bezier(.2,.8,.2,1.2) both}
+.ildr .ilt{font-size:21px;font-weight:800;margin-top:6px}
+.ildr .ils{font-size:12.5px;opacity:.8;letter-spacing:.3px}
+.ildr .ilw{position:relative;height:44px;width:220px;margin-top:6px}
+.ildr .ilw span{position:absolute;inset:0;display:grid;place-items:center;font:400 28px "Scheherazade New","Amiri",serif;color:#fff;opacity:0;animation:ilWord 3.2s infinite}
+.ildr .ilw span:nth-child(2){animation-delay:.8s}.ildr .ilw span:nth-child(3){animation-delay:1.6s}.ildr .ilw span:nth-child(4){animation-delay:2.4s}
+.ildr .ilb{width:140px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.ildr .ilb i{display:block;height:100%;width:42%;border-radius:9px;background:#f2db9f;animation:ilRun 1s ease-in-out infinite}
+.ildr .ilm{font-size:12.5px;opacity:.85}
+@keyframes ilPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes ilRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes ilWord{0%{opacity:0;transform:translateY(10px)}6%,22%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.ildr *{animation:none!important}.ildr .ilw span:first-child{opacity:1}}
 </style>
 </head>
 <body>
+<div class="ildr" id="ildr" aria-hidden="true"><div class="ilg">اِسْم</div><div class="ilt">আরবি ইসম ল্যাব</div><div class="ils">ইসম · হরফ · শরয়ী পরিভাষা</div><div class="ilw"><span>كِتَابٌ ← كُتُبٌ</span><span>مَسْجِدٌ ← مَسَاجِدُ</span><span>طَالِبٌ ← طُلَّابٌ</span><span>صَلَاةٌ ← صَلَوَاتٌ</span></div><div class="ilb"><i></i></div><div class="ilm">খোলা হচ্ছে…</div></div>
 <header>
   <div class="hrow">
     <button class="hb" id="back" aria-label="ফিরে যান" hidden>←</button>
@@ -350,6 +366,7 @@ $("rulesBtn").onclick=()=>{$("dtt").textContent="ইসমের প্রয়
 })();
 if(window.parent!==window){$("back").hidden=false;$("back").onclick=()=>{try{parent.postMessage({ismClose:1},"*")}catch(e){}}}
 tabs();render();
+requestAnimationFrame(()=>{const l=document.getElementById("ildr");if(l){l.classList.add("out");setTimeout(()=>l.remove(),320)}});
 try{if(new URLSearchParams(location.search).get("focus")==="1")setTimeout(()=>$("q").focus(),150)}catch(e){}
 addEventListener("message",ev=>{if(ev.data&&ev.data.ismFocus){$("q").focus()}});
 </script>
