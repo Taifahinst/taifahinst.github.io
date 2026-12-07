@@ -26,7 +26,37 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--
 .ht b{display:block;font-size:18px;font-weight:700}
 .ht small{display:block;opacity:.85;font-size:12.5px}
 .sbox{max-width:860px;margin:10px auto 0;position:relative}
+.sbox .mg{position:absolute;left:14px;top:14px;color:#2E6B5E;pointer-events:none}
+.sbox input{padding-left:44px!important}
+.hints{max-width:860px;margin:8px auto 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;opacity:.95}
+.hints span{opacity:.85}
+.hints button{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;padding:3px 10px;font-size:13px}
+.hints button.ar{font-size:16px;line-height:1.4;padding:1px 10px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.flab{font-size:12.5px;color:var(--mute);margin:0 2px 6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.chip i{font-style:normal;font-size:11.5px;background:var(--gray);border-radius:999px;padding:0 7px;color:var(--mute)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.on i{background:rgba(255,255,255,.22);color:#fff}
+.sels{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:10px}
+.sels label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px;font-weight:600}
+.sels select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}
+.infobar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 2px 8px}
+.infobar .info{margin:0;flex:1}
+.lk{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 10px;font-size:12.5px}
+.gh{grid-column:1/-1;font-weight:700;font-size:13.5px;color:var(--teal);margin:8px 2px 0;padding-bottom:3px;border-bottom:1px dashed var(--line)}
+html.dark .gh{color:#7cc7b3}
+.row .w{font-size:26px;order:2;margin-inline-start:auto;flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.row .m{order:1;flex:1 1 auto;min-width:0}
+.list>*{min-width:0}.row{min-width:0;overflow:hidden}.sels label{min-width:0}.sels select{width:100%}
+.row .bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.row .bds .bd{margin:0;font-size:11px;padding:0 6px}
+.mt{background:#fff3cd;border:1px solid #e3cf95;color:#6b5414;border-radius:6px;font-size:11px;padding:0 6px}
+html.dark .mt{background:#3a3218;color:#f0dca0}
+@media(max-width:520px){.sels{grid-template-columns:1.25fr 1fr .9fr;gap:6px}.sels select{font-size:12.5px;padding:6px 4px}.chip{font-size:12.5px;padding:4px 9px}.fcard{padding:8px 10px}}
 .sbox input{width:100%;height:48px;border-radius:14px;border:0;padding:0 44px 0 14px;font-size:17px;font-family:"VLBn","Scheherazade New",sans-serif;background:#fff;color:#22313a;outline:none;box-shadow:inset 0 0 0 2px transparent}
+input[type=search]::-webkit-search-cancel-button{display:none}
 .sbox input:focus{box-shadow:inset 0 0 0 2px var(--gold)}
 .sbox .clr{position:absolute;right:6px;top:6px;height:36px;width:36px;border:0;border-radius:10px;background:var(--gray);color:#22313a;font-size:18px;display:none}
 main{max-width:860px;margin:0 auto;padding:12px 12px 80px}
@@ -99,12 +129,20 @@ html.dark .rules h4{color:#7cc7b3}
     <div class="ht"><b>আরবি ইসম ল্যাব</b><small>ইসম ও হরফ — বচন, লিঙ্গ, প্রকার ও উদাহরণ</small></div>
     <button class="hb" id="rulesBtn" style="font-size:14px">নিয়ম</button>
   </div>
-  <div class="sbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="ইসম বা হরফ খুঁজুন — যেকোনো বচন, আল-সহ বা ছাড়া, বা বাংলা অর্থ"><button class="clr" id="clr" aria-label="মুছুন">×</button></div>
+  <div class="sbox"><svg class="mg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="ইসম বা হরফ লিখুন — যেকোনো বচন, আল-সহ বা ছাড়া, বা বাংলা অর্থ"><button class="clr" id="clr" aria-label="মুছুন">×</button></div>
+  <div class="hints" id="hints"><span>যেমন:</span><button class="ar" data-q="كُتُب">كُتُب</button><button class="ar" data-q="المسلمين">المسلمين</button><button class="ar" data-q="قلمان">قلمان</button><button class="ar" data-q="في">في</button><button data-q="বাগান">বাগান</button></div>
 </header>
 <main>
-  <div class="tabs" id="tabs"></div>
-  <div class="lsn" id="lsn"></div>
-  <div class="info" id="info"></div>
+  <div class="fcard" id="fcard">
+    <div class="flab">শব্দের ধরন</div>
+    <div class="chips" id="tabs"></div>
+    <div class="sels">
+      <label>বই<select id="selB"></select></label>
+      <label>পাঠ<select id="selL"></select></label>
+      <label>সাজানো<select id="selS"><option value="l">পাঠের ক্রমে</option><option value="a">আরবি বর্ণক্রমে</option></select></label>
+    </div>
+  </div>
+  <div class="infobar"><div class="info" id="info"></div><button class="lk" id="resetBtn" hidden>ছাঁকনি মুছুন</button><button class="lk" id="rndBtn">এলোমেলো একটি শব্দ</button></div>
   <div class="list" id="list"></div>
 </main>
 <div id="det"><div class="dh"><button class="hb" id="dback" aria-label="ফিরে যান">←</button><b id="dtt">বিস্তারিত</b></div><div class="dwrap" id="dbody"></div></div>
@@ -120,28 +158,61 @@ const KD={"جر":"হরফে জার","استفهام":"প্রশ্ন�
 const TG={"صفة":"সিফাত","اسم فاعل":"ইসমে ফায়েল","اسم مفعول":"ইসমে মাফউল","اسم تفضيل":"ইসমে তাফযীল","عدد ترتيبي":"ক্রমবাচক সংখ্যা","نسبة":"ইসমে মানসূব (ـِيٌّ)","পরিভাষা":"ব্যাকরণের পরিভাষা","اسم جنس":"ইসমে জিনস","اسم جمع":"ইসমে জমা","مقصور":"ইসমে মাকসূর","منقوص":"ইসমে মানকূস","ممدود":"ইসমে মামদূদ","الأسماء الخمسة":"আসমায়ে খামসা","مبني":"মাবনী","مصدر":"মাসদার","تصغير":"তাসগীর (ক্ষুদ্রতাবাচক)","ظرف":"যরফ","عدد":"সংখ্যা"};
 function cat(e){if(e.ty==="h")return"harf";if(e.ty==="m")return"mabni";if(e.tags.includes("علم"))return"alam";if(e.tags.includes("পরিভাষা"))return"term";if(e.tags.some(t=>["صفة","اسم فاعل","اسم مفعول","اسم تفضيل","عدد ترتيبي","نسبة"].includes(t)))return"sifa";return"ism"}
 E.forEach(e=>{e.c=cat(e);e.b=bare(e.a);e.bn2=(e.bn||"").toLowerCase()});
-const TABS=[["all","সব"],["ism","ইসম"],["sifa","সিফাত"],["gm","গাইর মুনসারিফ"],["taks","জমা তাকসীর"],["harf","হরফ"],["mabni","সর্বনাম, ইশারা ও অন্যান্য"],["alam","নাম"],["term","পরিভাষা"],["masdar","মাসদার"]];
-let TAB="all",LS=0,Q="";
-function inTab(e){if(TAB==="all")return true;if(TAB==="gm")return !!e.gm||(e.p||[]).some(p=>p.gm);if(TAB==="masdar")return (e.tags||[]).includes("مصدر");if(TAB==="taks")return (e.p||[]).some(p=>p.t==="جَمْعُ تَكْسِيرٍ");return e.c===TAB}
-function sub(e){if(e.ty!=="n")return KD[e.kd]||e.kd;
-  const p=(e.p||[]).map(x=>x.f);const g=e.g==="f"?"স্ত্রী":"পুং";
-  return g+(p.length?` · <span class="ar">${p[0]}</span>`:"")}
-function rowHTML(e){return `<button class="row" data-id="${e.id}"><span class="w ar">${e.a}</span><span class="m"><b>${e.bn}</b><small>${sub(e)}</small></span></button>`}
+const TABS=[["all","সব"],["ism","ইসম"],["sifa","সিফাত"],["masdar","মাসদার"],["alam","নাম"],["term","পরিভাষা"],["harf","হরফ"],["mabni","সর্বনাম ও অন্যান্য"],["gm","গাইর মুনসারিফ"],["taks","জমা তাকসীর"]];
+const BOOKS=[[0,"সব বই"],[1,"আরবি ভাষা পাঠ · ১ম বই"],[2,"আরবি ভাষা পাঠ · ২য় বই"],[3,"আরবি ভাষা পাঠ · ৩য় বই"],[4,"আরবি ভাষা পাঠ · ৪র্থ বই"],[5,"মদীনা আরবি · ১ম খণ্ড"],[6,"মদীনা আরবি · ২য় খণ্ড"]];
+const bookOf=l=>l<100?1:l<200?2:l<300?3:l<400?4:l<500?5:6;
+const lshort=l=>(LAB[l]||BN(l)).replace(/^.*· /,"");
+let TAB="all",LS=0,BK=0,SORT="l",Q="";
+try{const st=JSON.parse(sessionStorage.getItem("ismF")||"{}");TAB=st.t||"all";BK=st.b||0;LS=st.l||0;SORT=st.s||"l"}catch(e){}
+function saveF(){try{sessionStorage.setItem("ismF",JSON.stringify({t:TAB,b:BK,l:LS,s:SORT}))}catch(e){}}
+function inTab(e,t){t=t||TAB;if(t==="all")return true;if(t==="gm")return !!e.gm||(e.p||[]).some(p=>p.gm);if(t==="masdar")return (e.tags||[]).includes("مصدر");if(t==="taks")return (e.p||[]).some(p=>p.t==="جَمْعُ تَكْسِيرٍ");return e.c===t}
+const inBook=e=>!BK||bookOf(e.l)===BK;
+const CLB={ism:"ইসম",sifa:"সিফাত",alam:"নাম",term:"পরিভাষা",harf:"হরফ",mabni:"মাবনী"};
+function sub(e,ml){const out=[];
+  if(ml)out.push(`<span class="mt">মিলেছে: ${ml}</span>`);
+  if(e.ty!=="n"){out.push(`<span class="bd b">${KD[e.kd]||e.kd}</span>`);return out.join("")}
+  out.push(`<span class="bd g">${e.g==="f"?"স্ত্রী":"পুং"}</span>`);
+  out.push(`<span class="bd">${(e.tags||[]).includes("مصدر")?"মাসদার":CLB[e.c]||"ইসম"}</span>`);
+  const p=(e.p||[])[0];if(p)out.push(`<span class="bd">বহু: <span class="ar" style="font-size:14px">${p.f}</span></span>`);
+  if(e.gm||(e.p||[]).some(x=>x.gm))out.push(`<span class="bd r">গাইর মুনসারিফ</span>`);
+  return out.join("")}
+function rowHTML(e,ml){return `<button class="row" data-id="${e.id}"><span class="w ar">${e.a}</span><span class="m"><b>${e.bn}</b><span class="bds">${sub(e,ml)}</span></span></button>`}
 function norm(q){q=bare(q).replace(/[^ء-ي a-zঀ-৿]/gi,"").trim();return q}
-function search(q){const nq=norm(q);const RAW=q.trim().replace(H,'');if(!nq)return null;const ar=/[ء-ي]/.test(nq);const out=[];
+function formLabels(e){if(e._fl)return e._fl;const m={};const add=(k,l)=>{if(!(k in m))m[k]=l;else if(!m[k].split(" / ").includes(l))m[k]+=" / "+l};const put=(f,l)=>{if(!f)return;const b=bare(f).replace(/ـ/g,"");add(b,l);if(b.startsWith("ال"))add(b.slice(2),l);else add("ال"+b,l)};
+  if(e.ty==="n"){put(e.a,"একবচন");put(e.df,"আল-সহ রূপ");put(e.d,"দ্বিবচন");put(e.da,"দ্বিবচন (নসব/জার)");(e.p||[]).forEach(p=>{put(p.f,"বহুবচন");put(p.ac,"বহুবচন (নসব/জার)")})}
+  return e._fl=m}
+let MATCH={};
+function search(q){const nq=norm(q);const RAW=q.trim().replace(H,'');MATCH={};if(!nq)return null;const ar=/[ء-ي]/.test(nq);const out=[];
   if(ar){const cands=[nq];const strip=x=>{const r=[];for(const p of ["وال","فال","بال","كال","لل","ال","و","ف","ب","ل","ك"])if(x.startsWith(p)&&x.length-p.length>=2)r.push(x.slice(p.length));return r};
     strip(nq).forEach(x=>{cands.push(x);strip(x).forEach(y=>cands.push(y))});
-    for(const e of E){let sc=0;for(const k of e.s){for(let i=0;i<cands.length;i++){const c=cands[i];let v=0;if(k===c)v=100-i+(e.b===c||bare(e.a).replace(/^ال/,'')===c?5:0)+(e.a.replace(H,'')===RAW?8:0);else if(k.startsWith(c)&&c.length>=2)v=40-i-(k.length-c.length);if(v>sc)sc=v}}if(sc>0)out.push([sc,e])}}
+    for(const e of E){let sc=0,bk="";for(const k of e.s){for(let i=0;i<cands.length;i++){const c=cands[i];let v=0;if(k===c)v=100-i+(e.b===c||bare(e.a).replace(/^ال/,'')===c?5:0)+(e.a.replace(H,'')===RAW?8:0);else if(k.startsWith(c)&&c.length>=2)v=40-i-(k.length-c.length);if(v>sc){sc=v;bk=k}}}
+      if(sc>0){out.push([sc,e]);if(sc>=60){const l=formLabels(e)[bk];if(l&&l!=="একবচন")MATCH[e.id]=l}}}}
   else{const lq=q.trim().toLowerCase();for(const e of E){const i=e.bn2.indexOf(lq);if(i>=0)out.push([i===0?60:30,e])}}
   out.sort((a,b)=>b[0]-a[0]||a[1].a.length-b[1].a.length);return out.map(x=>x[1])}
-function render(){const L=Q?search(Q):E.filter(e=>inTab(e)&&(!LS||e.l===LS));
-  const shown=Q?L:L;$("info").textContent=Q?(L.length?`«${Q}» — ${BN(L.length)}টি মিল`:""):`${BN(L.length)}টি শব্দ`+(LS?` · ${LAB[LS]||BN(LS)}`:"");
-  $("list").innerHTML=L.length?L.slice(0,400).map(rowHTML).join(""):`<div class="empty">${Q?"কিছু পাওয়া যায়নি। অন্য বচন বা হরকত ছাড়া লিখে দেখুন।":"এই ভাগে কিছু নেই।"}</div>`;
-  $("tabs").style.display=$("lsn").style.display=Q?"none":""}
-function tabs(){$("tabs").innerHTML=TABS.map(([k,t])=>`<button class="tab${k===TAB?" on":""}" data-t="${k}">${t}</button>`).join("");
-  const ls=[...new Set(E.map(e=>e.l))].sort((a,b)=>a-b);$("lsn").innerHTML=`<button class="tab${!LS?" on":""}" data-l="0">সব পাঠ</button>`+ls.map(l=>`<button class="tab${l===LS?" on":""}" data-l="${l}">${LAB[l]||BN(l)}</button>`).join("")}
+function listHTML(L){if(Q)return L.slice(0,300).map(e=>rowHTML(e,MATCH[e.id])).join("");
+  let h="",last=null;L.slice(0,600).forEach(e=>{if(SORT==="l"&&!LS&&e.l!==last){last=e.l;h+=`<div class="gh">${LAB[e.l]||BN(e.l)}</div>`}h+=rowHTML(e)});
+  if(L.length>600)h+=`<div class="empty">আরও ${BN(L.length-600)}টি শব্দ আছে — বই বা পাঠ বেছে নিন, অথবা সার্চ করুন।</div>`;return h}
+function render(){let L;
+  if(Q)L=search(Q);
+  else{L=E.filter(e=>inTab(e)&&inBook(e)&&(!LS||e.l===LS));if(SORT==="a")L=L.slice().sort((x,y)=>x.b.localeCompare(y.b,"ar"));else L=L.slice().sort((x,y)=>x.l-y.l||x.id-y.id)}
+  const tl=(TABS.find(t=>t[0]===TAB)||[])[1];
+  $("info").textContent=Q?(L.length?`«${Q}» — ${BN(L.length)}টি মিল`:""):`${BN(L.length)}টি শব্দ`+(TAB!=="all"?` · ${tl}`:"")+(BK?` · ${BOOKS[BK][1]}`:"")+(LS?` · ${lshort(LS)}`:"");
+  $("resetBtn").hidden=Q||!(TAB!=="all"||BK||LS||SORT!=="l");
+  $("list").innerHTML=L.length?listHTML(L):`<div class="empty">${Q?"কিছু পাওয়া যায়নি। হরকত ছাড়া, অন্য বচনে বা বাংলা অর্থে লিখে দেখুন।":"এই ছাঁকনিতে কোনো শব্দ নেই।"}</div>`;
+  $("fcard").style.display=$("hints").style.display=Q?"none":""}
+function tabs(){const base=E.filter(e=>inBook(e)&&(!LS||e.l===LS));
+  $("tabs").innerHTML=TABS.map(([k,t])=>{const n=base.filter(e=>inTab(e,k)).length;return n||k===TAB?`<button class="chip${k===TAB?" on":""}" data-t="${k}">${t}<i>${BN(n)}</i></button>`:""}).join("");
+  $("selB").innerHTML=BOOKS.map(([k,t])=>`<option value="${k}"${k===BK?" selected":""}>${t}</option>`).join("");
+  const ls=[...new Set(E.filter(inBook).map(e=>e.l))].sort((a,b)=>a-b);if(LS&&!ls.includes(LS))LS=0;
+  $("selL").innerHTML=`<option value="0">সব পাঠ</option>`+ls.map(l=>`<option value="${l}"${l===LS?" selected":""}>${BK?lshort(l):(LAB[l]||BN(l))}</option>`).join("");
+  $("selS").value=SORT;saveF()}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;TAB=b.dataset.t;tabs();render()};
-$("lsn").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;LS=+b.dataset.l;tabs();render()};
+$("selB").onchange=()=>{BK=+$("selB").value;LS=0;tabs();render()};
+$("selL").onchange=()=>{LS=+$("selL").value;tabs();render()};
+$("selS").onchange=()=>{SORT=$("selS").value;tabs();render()};
+$("resetBtn").onclick=()=>{TAB="all";BK=0;LS=0;SORT="l";tabs();render()};
+$("rndBtn").onclick=()=>{const L=E.filter(e=>inTab(e)&&inBook(e)&&(!LS||e.l===LS));if(L.length)openE(L[Math.floor(Math.random()*L.length)].id)};
+$("hints").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;$("q").value=b.dataset.q;$("q").dispatchEvent(new Event("input"))};
 $("list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)openE(+b.dataset.id)};
 let tm;$("q").oninput=()=>{Q=$("q").value;$("clr").style.display=Q?"block":"none";clearTimeout(tm);tm=setTimeout(render,90)};
 $("clr").onclick=()=>{$("q").value="";Q="";$("clr").style.display="none";render();$("q").focus()};
@@ -211,6 +282,8 @@ $("rulesBtn").onclick=()=>{$("dtt").textContent="ইসমের প্রয়
 })();
 if(window.parent!==window){$("back").hidden=false;$("back").onclick=()=>{try{parent.postMessage({ismClose:1},"*")}catch(e){}}}
 tabs();render();
+try{if(new URLSearchParams(location.search).get("focus")==="1")setTimeout(()=>$("q").focus(),150)}catch(e){}
+addEventListener("message",ev=>{if(ev.data&&ev.data.ismFocus){$("q").focus()}});
 </script>
 </body>
 </html>
