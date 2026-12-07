@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>অ্যাডমিন · Arabic Verb Lab</title>
+<style>
+body{margin:0;font-family:"Noto Sans Bengali",system-ui,sans-serif;background:#f4f7f6;color:#1d2b28}
+header{background:#2E6B5E;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2}
+header h1{font-size:17px;margin:0;flex:1}header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #C9D1D6;border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#55625f;margin:10px 0 4px}input{width:100%;box-sizing:border-box;border:1.5px solid #C9D1D6;border-radius:10px;padding:10px;font:16px inherit;font-family:inherit}
+.b{border:0;border-radius:10px;padding:9px 12px;font:600 14px "Noto Sans Bengali",sans-serif;cursor:pointer;background:#2E6B5E;color:#fff;text-decoration:none;display:inline-block}
+.b.s{background:#fff;color:#2E6B5E;box-shadow:inset 0 0 0 1.5px #2E6B5E}.b.r{background:#b03a2e}.b.w{background:#1f9d55}.b.g{background:#3F6E94}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{border:0;border-radius:99px;padding:7px 12px;background:#E4EEF7;color:#24486a;font:600 13.5px inherit;font-family:inherit}.tabs button.on{background:#3F6E94;color:#fff}
+.u{display:grid;gap:6px}.u .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.u .nm{font-weight:700;font-size:15.5px}
+.st{border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:600}.st.active{background:#e3f4ec;color:#1f7a55}.st.pending{background:#FBF6E9;color:#8a6a14}.st.blocked{background:#FDECEA;color:#9b2c21}
+.mt{font-size:13px;color:#55625f;word-break:break-all}.acts{display:flex;gap:6px;flex-wrap:wrap}
+.err{background:#FDECEA;color:#9b2c21;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:14px}
+.note{background:#F1F3F4;border-radius:10px;padding:10px;font-size:13.5px}code{background:#FBF6E9;border:1px solid #C8A24A;border-radius:6px;padding:1px 6px;word-break:break-all}
+.cnt{font-size:13px;color:#55625f;margin:4px 0 10px}
+</style></head><body>
+<header><h1>অ্যাডমিন · Arabic Verb Lab</h1><button id="out" hidden>লগআউট</button></header>
+<main id="m"><div class="card">লোড হচ্ছে…</div></main>
+<script src="avlfb.js?v=1"></script>
+<script>
+const F=window.AVLFB,$=id=>document.getElementById(id),M=$("m");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BN=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const SL={pending:"অপেক্ষায়",active:"সক্রিয়",blocked:"বন্ধ"};
+let USERS=[],TAB="pending",Q="";
+function loginView(msg){$("out").hidden=true;M.innerHTML=`<div class="card"><b>অ্যাডমিন লগইন</b><form id="lf"><label>ইমেইল</label><input name="e" type="email" required autocomplete="email"><label>পাসওয়ার্ড</label><input name="p" type="password" required autocomplete="current-password">${msg?`<div class="err">${esc(msg)}</div>`:""}<p><button class="b">লগইন</button></p></form></div>`;
+  $("lf").onsubmit=async e=>{e.preventDefault();const f=e.target;try{await F.signInWithEmailAndPassword(F.auth,f.e.value.trim(),f.p.value)}catch(x){loginView("ইমেইল বা পাসওয়ার্ড মেলেনি ("+(x.code||"")+")")}}}
+function notAdmin(u){M.innerHTML=`<div class="card"><b>এই অ্যাকাউন্টটি এখনো অ্যাডমিন নয়।</b><p class="note">Firebase Console → Firestore → <b>Start collection</b> → Collection ID: <code>admins</code> → Document ID-তে নিচের UID বসান → একটা ফিল্ড দিন: <code>role</code> = <code>owner</code> → Save। তারপর এই পাতা রিলোড করুন।</p><p>আপনার UID: <code id="uid">${esc(u.uid)}</code></p><p><button class="b s" id="cp">UID কপি</button></p></div>`;
+  $("cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(u.uid).then(()=>$("cp").textContent="কপি হয়েছে ✓")}}
+async function load(){M.innerHTML='<div class="card">ব্যবহারকারী লোড হচ্ছে…</div>';
+  try{const s=await F.getDocs(F.query(F.collection(F.db,"users"),F.orderBy("createdAt","desc"),F.limit(1000)));USERS=s.docs.map(d=>({id:d.id,...d.data()}));draw()}
+  catch(x){M.innerHTML=`<div class="card err">লোড করা যায়নি: ${esc(x.code||x.message)}</div>`}}
+function draw(){const q=Q.toLowerCase();const cnt=k=>USERS.filter(u=>(u.status||"pending")===k).length;
+  const L=USERS.filter(u=>(TAB==="all"||(u.status||"pending")===TAB)&&(!q||[u.name,u.email,u.phone].join(" ").toLowerCase().includes(q)));
+  M.innerHTML=`<div class="tabs">${[["pending","অপেক্ষায় ("+BN(cnt("pending"))+")"],["active","সক্রিয় ("+BN(cnt("active"))+")"],["blocked","বন্ধ ("+BN(cnt("blocked"))+")"],["all","সব ("+BN(USERS.length)+")"]].map(([k,t])=>`<button data-t="${k}" class="${TAB===k?"on":""}">${t}</button>`).join("")}<button data-r="1">↻ রিফ্রেশ</button></div>
+  <input id="q" placeholder="নাম, ইমেইল বা ফোন দিয়ে খুঁজুন" value="${esc(Q)}"><div class="cnt">${BN(L.length)} জন</div>`+
+  L.map(u=>{const st=u.status||"pending",d=u.createdAt&&u.createdAt.toDate?u.createdAt.toDate():null,ph=(u.phone||"").replace(/\D/g,"");const wa=ph?("https://wa.me/"+(ph.startsWith("880")?ph:ph.startsWith("0")?"88"+ph:ph)):"";
+    return `<div class="card u"><div class="top"><span class="nm">${esc(u.name||"(নাম নেই)")}</span><span class="st ${st}">${SL[st]||esc(st)}</span></div>
+    <div class="mt">${esc(u.email)}${u.phone?" · "+esc(u.phone):""}<br>যোগ দিয়েছেন: ${d?d.toLocaleString("bn-BD"):"—"} · ডিভাইস: ${BN((u.devices||[]).length)}/২${u.note?"<br>নোট: "+esc(u.note):""}</div>
+    <div class="acts">${st!=="active"?`<button class="b" data-a="active" data-id="${u.id}">সক্রিয় করুন</button>`:""}${st!=="blocked"?`<button class="b r" data-a="blocked" data-id="${u.id}">বন্ধ করুন</button>`:""}${st==="blocked"?`<button class="b s" data-a="pending" data-id="${u.id}">অপেক্ষায় ফেরান</button>`:""}
+    ${(u.devices||[]).length?`<button class="b g" data-a="dev" data-id="${u.id}">ডিভাইস রিসেট</button>`:""}<button class="b s" data-a="note" data-id="${u.id}">নোট</button>${wa?`<a class="b w" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div></div>`}).join("");
+  M.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;draw()});M.querySelector("[data-r]").onclick=load;
+  const qi=$("q");qi.oninput=()=>{Q=qi.value;const p=qi.selectionStart;draw();const n=$("q");n.focus();n.setSelectionRange(p,p)};
+  M.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.id,b))}
+async function act(a,id,btn){const u=USERS.find(x=>x.id===id);if(!u)return;let ch={};
+  if(a==="active"){if(!confirm((u.name||u.email)+" — সক্রিয় করবেন? (টাকা পেয়েছেন নিশ্চিত হয়ে)"))return;ch={status:"active",activatedAt:F.serverTimestamp()}}
+  else if(a==="blocked"){if(!confirm((u.name||u.email)+" — বন্ধ করবেন?"))return;ch={status:"blocked"}}
+  else if(a==="pending")ch={status:"pending"};
+  else if(a==="dev"){if(!confirm("এই ব্যবহারকারীর সব ডিভাইস মুছে দেবেন? পরের লগইনে নতুন করে যুক্ত হবে।"))return;ch={devices:[]}}
+  else if(a==="note"){const n=prompt("নোট (যেমন bKash ট্রানজেকশন আইডি):",u.note||"");if(n===null)return;ch={note:n.slice(0,300)}}
+  btn.disabled=true;try{await F.updateDoc(F.doc(F.db,"users",id),ch);Object.assign(u,ch,ch.status==="active"?{activatedAt:null}:{});draw()}catch(x){btn.disabled=false;alert("হয়নি: "+(x.code||x.message))}}
+$("out").onclick=()=>F.signOut(F.auth);
+if(!F){M.innerHTML='<div class="card err">ফায়ারবেস লোড হয়নি। ইন্টারনেট সংযোগ দেখুন।</div>'}
+else F.onAuthStateChanged(F.auth,async u=>{if(!u)return loginView();$("out").hidden=false;
+  try{const a=await F.getDoc(F.doc(F.db,"admins",u.uid));if(!a.exists())return notAdmin(u);load()}catch(x){notAdmin(u)}});
+</script></body></html>

@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+<script id="avl-ism">window.AVLP=(()=>{try{const a=JSON.parse(localStorage.getItem("avlAcc")||"null");return !!(a&&a.st==="active")}catch(e){return false}})();
+window.AVL={base:/\/ism\//.test(document.baseURI)?"../":"",paid:AVLP,load(){return this._p||(this._p=new Promise((res,rej)=>{if(window.AVLUI)return res(AVLUI);const s=document.createElement("script");s.src=this.base+"avlacc.js?v=1";s.onload=()=>window.AVLUI?res(AVLUI):(this._p=null,rej());s.onerror=()=>{this._p=null;rej()};document.head.appendChild(s)}))},open(v,r){this.load().then(u=>u.open(v,r)).catch(()=>alert("সম্পূর্ণ সংস্করণ: আজীবন ৩০০ টাকা · bKash/WhatsApp 01518918666"))}};
+function avlPay(r){AVL.open("pay",r)}</script>
+<style>.bk2.lk{opacity:.62}.bk2.lk b::after{content:" 🔒";font-size:.8em}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>আরবি ইসম ল্যাব | শরীফুল ইসলাম সজীব</title>
@@ -224,10 +229,10 @@ const SRC={1:"«আরবি ভাষা পাঠ» — শরীফুল ই
 const srcOf=l=>{const b=bookOf(l);return SRC[b>=8?b:b>=5?5:1]};
 const lshort=l=>(LAB[l]||BN(l)).replace(/^.*· /,"");
 let TAB="all",LS=0,BKS=[],SORT="l",Q="";
-try{const st=JSON.parse(sessionStorage.getItem("ismF2")||"{}");TAB=st.t||"all";BKS=(st.b||[]).filter(b=>BOOKS[b]);LS=st.l||0;SORT=st.s||"l"}catch(e){}
+try{const st=JSON.parse(sessionStorage.getItem("ismF2")||"{}");TAB=st.t||"all";BKS=(st.b||[]).filter(b=>BOOKS[b]&&(AVLP||b===1));LS=st.l||0;SORT=st.s||"l"}catch(e){}
 function saveF(){try{sessionStorage.setItem("ismF2",JSON.stringify({t:TAB,b:BKS,l:LS,s:SORT}))}catch(e){}}
 function inTab(e,t){t=t||TAB;if(t==="all")return true;if(t==="shar")return e.tags.includes("شرعي");if(t==="phr")return e.tags.includes("عبارة");if(t==="gm")return !!e.gm||(e.p||[]).some(p=>p.gm);if(t==="masdar")return (e.tags||[]).includes("مصدر");if(t==="taks")return (e.p||[]).some(p=>p.t==="جَمْعُ تَكْسِيرٍ");return e.c===t}
-const inBook=e=>!BKS.length||e.bks.some(b=>BKS.includes(b));
+const inBook=e=>(AVLP||e.bks.includes(1))&&(!BKS.length||e.bks.some(b=>BKS.includes(b)));
 const inLs=e=>!LS||e.ls.includes(LS);
 const effL=e=>{if(!BKS.length)return e.l;for(const l of e.ls)if(BKS.includes(bookOf(l)))return l;return e.l};
 const bkNames=()=>BKS.map(b=>BSH[b]).join("، ");
@@ -258,7 +263,7 @@ function listHTML(L){if(Q)return L.slice(0,300).map(e=>rowHTML(e,MATCH[e.id])).j
   let h="",last=null;L.slice(0,600).forEach(e=>{const el=effL(e);if(SORT==="l"&&!LS&&el!==last){last=el;h+=`<div class="gh">${LAB[el]||BN(el)}</div>`}h+=rowHTML(e)});
   if(L.length>600)h+=`<div class="empty">আরও ${BN(L.length-600)}টি শব্দ আছে — বই বা পাঠ বেছে নিন, অথবা সার্চ করুন।</div>`;return h}
 function render(){let L;
-  if(Q)L=search(Q);
+  if(Q){L=search(Q);if(L&&!AVLP)L=L.filter(e=>e.bks.includes(1))}
   else{L=E.filter(e=>inTab(e)&&inBook(e)&&inLs(e));if(SORT==="a")L=L.slice().sort((x,y)=>x.b.localeCompare(y.b,"ar"));else L=L.map(e=>[effL(e),e]).sort((x,y)=>x[0]-y[0]||x[1].id-y[1].id).map(x=>x[1])}
   const tl=(TABS.find(t=>t[0]===TAB)||[])[1];
   $("info").textContent=Q?(L.length?`«${Q}» — ${BN(L.length)}টি মিল`:""):`${BN(L.length)}টি শব্দ`+(TAB!=="all"?` · ${tl}`:"")+(BKS.length?` · ${BKS.length===1?BOOKS[BKS[0]][1]:BN(BKS.length)+"টি বই"}`:" · সব বই")+(LS?` · ${lshort(LS)}`:"");
@@ -268,7 +273,7 @@ function render(){let L;
   $("fcard").style.display=$("hints").style.display=Q?"none":""}
 const BCNT={};E.forEach(e=>e.bks.forEach(b=>BCNT[b]=(BCNT[b]||0)+1));
 function tabs(){const base=E.filter(e=>inBook(e)&&inLs(e));
-  $("books").innerHTML=BGRP.map(([g,gs,bs])=>{const allOn=bs.every(b=>BKS.includes(b));return `<div class="bgrp"><button class="bgl" type="button" data-g="${bs.join(",")}" title="পুরো সিরিজ একসাথে বাছাই/বাদ">${g}<small>${allOn?"সব বাছাই ✓":gs+" · সব বাছাই"}</small></button><div class="bch" style="--n:${bs.length===2?2:bs.length}">`+bs.map(b=>`<button class="bk2${BKS.includes(b)?" on":""}" type="button" data-b="${b}" aria-pressed="${BKS.includes(b)}"><b>${BOOKS[b][0]}</b><small>${BN(BCNT[b]||0)}টি শব্দ</small></button>`).join("")+`</div></div>`}).join("");
+  $("books").innerHTML=BGRP.map(([g,gs,bs])=>{const allOn=bs.every(b=>BKS.includes(b));return `<div class="bgrp"><button class="bgl" type="button" data-g="${bs.join(",")}" title="পুরো সিরিজ একসাথে বাছাই/বাদ">${g}<small>${allOn?"সব বাছাই ✓":gs+" · সব বাছাই"}</small></button><div class="bch" style="--n:${bs.length===2?2:bs.length}">`+bs.map(b=>`<button class="bk2${BKS.includes(b)?" on":""}${!AVLP&&b!==1?" lk":""}" type="button" data-b="${b}" aria-pressed="${BKS.includes(b)}"><b>${BOOKS[b][0]}</b><small>${BN(BCNT[b]||0)}টি শব্দ</small></button>`).join("")+`</div></div>`}).join("");
   $("allB").classList.toggle("on",!BKS.length);$("allB").innerHTML=`সব বই<i>${BN(E.length)}</i>`;
   const MORE=["term","harf","mabni","gm","taks"];if(MORE.includes(TAB))TMORE=true;
   $("tabs").innerHTML=TABS.filter(([k])=>TMORE||!MORE.includes(k)).map(([k,t])=>{const n=base.filter(e=>inTab(e,k)).length;return n||k===TAB?`<button class="chip${k===TAB?" on":""}" data-t="${k}">${t}<i>${BN(n)}</i></button>`:""}).join("")+(MORE.includes(TAB)?"":`<button class="chip more" type="button" id="tmore">${TMORE?"কম দেখান ▴":"আরও ধরন ▾"}</button>`);
@@ -278,7 +283,7 @@ function tabs(){const base=E.filter(e=>inBook(e)&&inLs(e));
   $("selL").disabled=!one;
   $("selL").innerHTML=one?`<option value="0">${isCh?"সব অধ্যায়":"সব পাঠ"}</option>`+ls.map(l=>`<option value="${l}"${l===LS?" selected":""}>${lshort(l)}</option>`).join(""):`<option value="0">${BKS.length?"পাঠ দেখতে একটি বই বাছুন":"আগে একটি বই বাছুন"}</option>`;
   $("selS").value=SORT;saveF()}
-$("books").onclick=e=>{const g=e.target.closest("[data-g]");if(g){const bs=g.dataset.g.split(",").map(Number);const allOn=bs.every(b=>BKS.includes(b));BKS=(allOn?BKS.filter(b=>!bs.includes(b)):[...new Set(BKS.concat(bs))]).sort((a,c)=>a-c);LS=0;tabs();render();return}
+$("books").onclick=e=>{if(!AVLP){const t=e.target.closest("[data-g],[data-b]");if(t&&(t.dataset.g||+t.dataset.b!==1)){avlPay("book");return}}const g=e.target.closest("[data-g]");if(g){const bs=g.dataset.g.split(",").map(Number);const allOn=bs.every(b=>BKS.includes(b));BKS=(allOn?BKS.filter(b=>!bs.includes(b)):[...new Set(BKS.concat(bs))]).sort((a,c)=>a-c);LS=0;tabs();render();return}
   const b=e.target.closest("[data-b]");if(!b)return;const k=+b.dataset.b;BKS=BKS.includes(k)?BKS.filter(x=>x!==k):BKS.concat(k);BKS.sort((a,c)=>a-c);LS=0;tabs();render()};
 $("allB").onclick=()=>{BKS=[];LS=0;tabs();render()};
 $("scope").onclick=e=>{if(e.target.id==="scAll"){BKS=[];LS=0;tabs();render()}};
@@ -334,7 +339,7 @@ function detailH(e){let h=`<div class="hero"><div class="w ar">${e.a}</div><div 
   const same=E.filter(x=>x!==e&&x.kd===e.kd);if(same.length)h+=`<div class="sec"><h3>একই ধরনের</h3><div class="in">${same.map(x=>`<button class="bd g" style="font-size:15px" data-go="${x.id}">${A(x.a)}</button>`).join(" ")}</div></div>`;
   return h}
 let stack=[];
-function openE(id,push){const e=E[id];if(!e)return;if(push!==false)stack.push(id);$("dtt").textContent=e.ty==="n"?((e.tags||[]).includes("مصدر")?"মাসদার":CLB[e.c]||"ইসম"):(KD[e.kd]||"হরফ");
+function openE(id,push){const e=E[id];if(!e)return;if(!AVLP&&!e.bks.includes(1)){avlPay("word");return}if(push!==false)stack.push(id);$("dtt").textContent=e.ty==="n"?((e.tags||[]).includes("مصدر")?"মাসদার":CLB[e.c]||"ইসম"):(KD[e.kd]||"হরফ");
   $("dbody").innerHTML=(e.ty==="n"?detailN(e):detailH(e))+`<div class="foot">উৎস: ${[...new Set(e.ls.map(srcOf))].join(" · ")} · সংকলন: শরীফুল ইসলাম সজীব</div>`;$("det").classList.add("on");$("det").scrollTop=0;
   try{history.pushState({ism:1},"")}catch(_){}}
 function closeDet(){$("det").classList.remove("on");stack=[]}

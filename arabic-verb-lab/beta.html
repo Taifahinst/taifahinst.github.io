@@ -1487,7 +1487,7 @@ html body #home .hero .hsrch2{margin-top:16px!important}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:100001;background:radial-gradient(120% 80% at 50% 0%,#2f7a69 0%,#1b5245 45%,#0f3a30 100%);color:#fff;font-family:system-ui,sans-serif;transition:opacity .45s"><div style="position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden"><i style="display:block;height:100%;width:40%;border-radius:9px;background:#f2db9f;animation:bootRun 1s ease-in-out infinite"></i></div><div style="font-size:12px;opacity:.75">Arabic Verb Lab · সংস্করণ ৩.৯.২</div></div><style>@keyframes bootRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}html{background:#0f3a30}</style></div>
+<div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:100001;background:radial-gradient(120% 80% at 50% 0%,#2f7a69 0%,#1b5245 45%,#0f3a30 100%);color:#fff;font-family:system-ui,sans-serif;transition:opacity .45s"><div style="position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden"><i style="display:block;height:100%;width:40%;border-radius:9px;background:#f2db9f;animation:bootRun 1s ease-in-out infinite"></i></div><div style="font-size:12px;opacity:.75">Arabic Verb Lab · সংস্করণ ৩.৯.৩</div></div><style>@keyframes bootRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}html{background:#0f3a30}</style></div>
 <script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.remove()},9000)</script>
 <canvas id="fx"></canvas>
 <header><div class="in">
@@ -5295,7 +5295,7 @@ var q=Q[k],D=k===1?3.6:2.8;
 var sp=document.createElement("div");sp.className="v23s";sp.setAttribute("role","dialog");sp.setAttribute("aria-label","Arabic Verb Lab");sp.style.setProperty("--d",D+"s");
 sp.innerHTML='<div class="sk">চাপুন ›</div><div class="lg">فِعْل</div><div class="tt">Arabic Verb Lab</div><div class="ta" dir="rtl">مُخْتَبَرُ الْأَفْعَالِ الْعَرَبِيَّةِ</div>'+
  '<div class="bx"><span class="lb">'+q.lb+'</span><span class="ar" dir="rtl">'+q.ar+'</span><span class="bn">'+q.bn+'</span><span class="src">— '+q.src+'</span></div>'+
- '<div class="bar"><i></i></div><div class="by"><b>শরীফুল ইসলাম সজীব</b><br>সহকারী শিক্ষক (আরবী)<div class="ver">সংস্করণ ৩.৯.২</div></div>';
+ '<div class="bar"><i></i></div><div class="by"><b>শরীফুল ইসলাম সজীব</b><br>সহকারী শিক্ষক (আরবী)<div class="ver">সংস্করণ ৩.৯.৩</div></div>';
 document.body.appendChild(sp);
 (function(){var b=document.getElementById("boot");if(b){b.style.opacity="0";setTimeout(function(){b.remove()},380)}try{document.documentElement.style.background=""}catch(e){}})();
 var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},520)}
@@ -6100,6 +6100,61 @@ try{if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0]
 var calm=function(){return document.body.classList.contains("calm")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)};
 var n=0,T=setInterval(function(){if(document.hidden||!vis||calm()||!box.offsetParent)return;if(++n>F.length*3){clearInterval(T);return}box.classList.add("fade");setTimeout(function(){k=(k+1)%F.length;W.textContent=F[k][0];L.textContent=F[k][1];for(var i=0;i<D.length;i++)D[i].className=i===k?"on":"";box.classList.remove("fade")},350)},2400);
 box.addEventListener("click",function(){try{speak(F[k][0])}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden)n=Math.max(0,n-F.length)});
+})();
+</script>
+<style id="avl-acc-css">
+.avlup{display:flex;align-items:center;gap:12px;margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#EAF4F0,#E4EEF7);border:1px solid #C9D1D6;color:#1d2b28}
+.avlup .t{flex:1;min-width:0;font-size:13.5px;line-height:1.45}.avlup .t b{display:block;font-size:15px;color:#2E6B5E}
+.avlup button{flex:none;border:0;border-radius:12px;padding:9px 12px;background:#2E6B5E;color:#fff;font:600 14px var(--fbn,"Noto Sans Bengali"),sans-serif;cursor:pointer}
+.avlup.pend{background:#FBF6E9;border-color:#C8A24A}.avlup.pend b{color:#8a6a14}.avlup.pend button{background:#8a6a14}
+.avlme{display:block;margin:14px auto 4px;border:0;background:none;color:#3F6E94;font:13px var(--fbn,"Noto Sans Bengali"),sans-serif;text-decoration:underline;cursor:pointer}
+body.avlfree .crs2[data-c]:not([data-c="aj"]),body.avlfree .crs[data-c]:not([data-c="aj"]){position:relative}
+body.avlfree .crs2[data-c]:not([data-c="aj"])::after,body.avlfree .crs[data-c]:not([data-c="aj"])::after{content:"🔒";position:absolute;top:6px;right:8px;font-size:12px;opacity:.8}
+.bcard.avlk{opacity:.55;filter:grayscale(.5);position:relative}.bcard.avlk::after{content:"🔒";position:absolute;top:8px;left:8px;font-size:14px}
+body.dark .avlup,html.dark .avlup{background:#1f2b29;border-color:#34413e;color:#e6ece9}
+</style>
+<script id="avl-acc">
+/* অ্যাকাউন্ট গেট: ফ্রি = আরবি ভাষা পাঠের বাবে ফাতাহা ও বাবে নাসারা; বাকি সব সম্পূর্ণ সংস্করণে */
+(function(){
+const acc=(()=>{try{return JSON.parse(localStorage.getItem("avlAcc")||"null")}catch(e){return null}})();
+const PAID=!!(acc&&acc.st==="active");
+const AVL=window.AVL={base:"",paid:PAID,acc:acc,
+  load(){return this._p||(this._p=new Promise((res,rej)=>{if(window.AVLUI)return res(window.AVLUI);const s=document.createElement("script");s.src=this.base+"avlacc.js?v=1";s.async=true;s.onload=()=>window.AVLUI?res(window.AVLUI):(this._p=null,rej());s.onerror=()=>{this._p=null;rej()};document.head.appendChild(s)}))},
+  open(view,reason){this.load().then(u=>u.open(view,reason)).catch(()=>{try{toast("সম্পূর্ণ সংস্করণ: আজীবন ৩০০ টাকা · bKash/WhatsApp 01518918666")}catch(e){}})},
+  pay(reason){this.open("pay",reason)},
+  onChange(){try{AVL.acc=JSON.parse(localStorage.getItem("avlAcc")||"null")}catch(e){}try{decorate()}catch(e){}}};
+const isFreeV=v=>!!(v&&v.cs&&v.cs.includes("aj")&&(v.b===1||v.b===2));
+AVL.isFreeV=isFreeV;
+function decorate(){const h=document.querySelector('#babs .hpg[data-pg="home"]');if(!h)return;
+  document.querySelectorAll(".avlup,.avlme").forEach(e=>e.remove());const a=AVL.acc;
+  if(PAID){const m=document.createElement("button");m.className="avlme";m.type="button";m.textContent="অ্যাকাউন্ট: "+(a&&a.email||"");m.onclick=()=>AVL.open("me");h.appendChild(m);return}
+  const pend=a&&a.st==="pending";
+  const mk=()=>{const d=document.createElement("div");d.className="avlup"+(pend?" pend":"");
+    d.innerHTML=pend?'<div class="t"><b>অনুমোদনের অপেক্ষায়</b>টাকা পাঠিয়ে WhatsApp-এ জানালেই সম্পূর্ণ অ্যাপ খুলে যাবে।</div><button type="button">বিস্তারিত</button>'
+      :'<div class="t"><b>ফ্রি সংস্করণ চলছে</b>আরও ১৮টি বাব, মদীনা, কুরআন, সীরাত ও ফিকহ — আজীবন ৩০০ টাকা</div><button type="button">আনলক করুন</button>';
+    d.querySelector("button").onclick=()=>AVL.pay("");return d};
+  h.insertBefore(mk(),h.firstChild);
+  document.querySelectorAll(".bcard[data-b]").forEach(c=>{const x=+c.dataset.b;if(!VERBS.some(v=>v.b===x))c.classList.add("avlk")});
+  const b=document.querySelector('#babs .hpg[data-pg="babs"]');if(b){const s=b.querySelector(".pgseg");s?s.after(mk()):b.insertBefore(mk(),b.firstChild)}
+  const t=document.querySelector('#babs .hpg[data-pg="types"]');if(t){const s=t.querySelector(".pgseg");s?s.after(mk()):t.insertBefore(mk(),t.firstChild)}}
+function wrap(name,fn){const o=window[name];if(typeof o!=="function")return;window[name]=fn(o)}
+if(!PAID){
+  document.body.classList.add("avlfree");
+  const applyFree=()=>{COURSE="aj";try{localStorage.setItem("vlabcourse","aj")}catch(e){}
+    VERBS=mkVerbs("aj").filter(isFreeV);SKEY="vlab_free";S={stars:0,seen:{}};try{Object.assign(S,JSON.parse(localStorage.getItem(SKEY)||"{}"))}catch(e){}
+    S.miss=S.miss||{};S.stats=S.stats||{b:{},k:{}};S.stats.b=S.stats.b||{};S.stats.k=S.stats.k||{};
+    try{VI=new Map(VERBS.map((v,i)=>[v,i]));QX=null;ROOTS=null;TRX=null}catch(e){}
+    try{applyCourseTheme()}catch(e){}try{$("stars").textContent=""+S.stars}catch(e){}};
+  wrap("switchCourse",o=>function(c){if(c!=="aj"){AVL.pay("course");return}o.apply(this,arguments);applyFree();try{if(!$("home").hidden)renderHome()}catch(e){}});
+  wrap("openBab",o=>function(b){if(!(b>=94&&b<=99)){let n=1;try{n=babList(b).length}catch(e){}if(!n){AVL.pay("bab");return}}return o.apply(this,arguments)});
+  wrap("openVerb",o=>function(p,exact){const v=exact||(typeof ALLV!=="undefined"&&ALLV.find(x=>x.p===p));if(v&&!isFreeV(v)){AVL.pay("verb");return}return o.apply(this,arguments)});
+  wrap("openBidaya",o=>function(){AVL.pay("bidaya")});
+  applyFree();
+}
+wrap("renderHome",o=>function(){const r=o.apply(this,arguments);try{decorate()}catch(e){}return r});
+try{if(!PAID&&!$("home").hidden){renderHome();showPg(HP,true)}else decorate()}catch(e){}
+/* লগইন করা থাকলে, অ্যাপ চালুর কিছুক্ষণ পর নীরবে অবস্থা যাচাই */
+if(acc&&!window.AVL_NOREFRESH){const go=()=>AVL.load().then(u=>u.refresh()).catch(()=>{});setTimeout(()=>{"requestIdleCallback" in window?requestIdleCallback(go,{timeout:4000}):go()},5000)}
 })();
 </script>
 </body>
