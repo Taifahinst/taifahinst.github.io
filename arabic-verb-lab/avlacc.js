@@ -22,11 +22,11 @@ function waitUser(F){return new Promise(r=>{const u=F.onAuthStateChanged(F.auth,
 async function syncUser(F,user,extra){
   const ref=F.doc(F.db,"users",user.uid);let s=await F.getDoc(ref);let d=s.exists()?s.data():null;
   if(!d){d={name:(extra&&extra.name)||user.displayName||"",phone:(extra&&extra.phone)||"",email:user.email||"",status:"pending",plan:"lifetime",createdAt:F.serverTimestamp(),devices:[dev()]};await F.setDoc(ref,d)}
-  else{const ds=d.devices||[];if(!ds.includes(dev())){if(ds.length>=2){try{await F.updateDoc(ref,{tries:(d.tries||0)+1,lastTry:F.serverTimestamp()})}catch(x){}const e=new Error("devfull");e.code="devfull";throw e}
+  else{const ds=d.devices||[];if(!ds.includes(dev())){if(ds.length>=3){try{await F.updateDoc(ref,{tries:(d.tries||0)+1,lastTry:F.serverTimestamp()})}catch(x){}const e=new Error("devfull");e.code="devfull";throw e}
     await F.updateDoc(ref,{devices:F.arrayUnion(dev()),lastSeen:F.serverTimestamp()})}}
   const a={uid:user.uid,email:user.email||"",name:d.name||"",st:d.status||"pending",t:Date.now()};setCache(a);return a}
 function errMsg(e){const c=(e&&e.code)||"";
-  if(c==="devfull")return "এই অ্যাকাউন্ট ইতিমধ্যে ২টি ডিভাইসে চালু আছে। নতুন ডিভাইসে চালাতে WhatsApp-এ জানান।";
+  if(c==="devfull")return "এই অ্যাকাউন্ট ইতিমধ্যে ৩টি ডিভাইসে চালু আছে। নতুন ডিভাইসে চালাতে WhatsApp-এ জানান।";
   if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return "ইমেইল বা পাসওয়ার্ড মেলেনি।";
   if(/email-already-in-use/.test(c))return "এই ইমেইলে আগেই অ্যাকাউন্ট খোলা আছে — «লগইন» চাপুন।";
   if(/weak-password/.test(c))return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।";
@@ -84,7 +84,7 @@ function vPay(){const c=cache();const acc=!!c,st=c&&c.st;
   if(st==="blocked")return head("অ্যাকাউন্ট বন্ধ আছে")+`<p class="avr">আপনার অ্যাকাউন্টটি বর্তমানে বন্ধ। বিস্তারিত জানতে WhatsApp-এ যোগাযোগ করুন।</p><a class="avb wa full" href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a><div class="avl"><button class="lnk" data-a="me">অ্যাকাউন্ট</button></div>`;
   return head(st==="pending"?"অনুমোদনের অপেক্ষায়":"সম্পূর্ণ অ্যাপ আনলক করুন")+
   `<p class="avr">${esc(RS[REASON]||"")} এখন ফ্রি সংস্করণে বাবে ফাতাহা, বাবে নাসারা ও ইসম ল্যাবের ১ম বই খোলা।</p>
-  <div class="avp"><div><span class="pl">আজীবন</span><b>${PRICE} টাকা</b></div><small>একবার পেমেন্ট · ২টি ডিভাইসে চলবে · সব নতুন আপডেট অন্তর্ভুক্ত</small></div>
+  <div class="avp"><div><span class="pl">আজীবন</span><b>${PRICE} টাকা</b></div><small>একবার পেমেন্ট · ৩টি ডিভাইসে চলবে · সব নতুন আপডেট অন্তর্ভুক্ত</small></div>
   <ul class="avi"><li>২০টি বাবের সব ফে'ল, তাসরীফ ও অনুশীলন</li><li>মদীনা রিডার, ছবি দেখে আরবি শিখি, কুরআনের ফে'ল, সীরাত ও ফিকহ</li><li>ইসম ল্যাবের সব বই — মদীনা, ফিকহ ও সীরাতের পরিভাষাসহ</li><li>সব কোর্সে টেস্ট, কুইজ ও রিভিশন</li></ul>
   <ol class="avs">
    <li class="${acc?"ok":""}"><b>অ্যাকাউন্ট খুলুন</b>${acc?`<div>${esc(c.email)}</div>`:`<div class="num"><button class="avb sm" data-a="signup">অ্যাকাউন্ট খুলুন</button><button class="avb sm sec" data-a="login">লগইন</button></div>`}</li>
@@ -108,7 +108,7 @@ function vReset(){return head("পাসওয়ার্ড রিসেট")+
 function vMe(){const c=cache();if(!c)return vLogin();const L={active:"সম্পূর্ণ সংস্করণ চালু",pending:"অনুমোদনের অপেক্ষায়",blocked:"বন্ধ"};
   return head("আমার অ্যাকাউন্ট")+`<p><b>${esc(c.name||"")}</b><br>${esc(c.email)}</p><p><span class="st ${esc(c.st)}">${L[c.st]||esc(c.st)}</span></p>
   ${c.st!=="active"?`<button class="avb full" data-a="pay">আনলক করার নিয়ম দেখুন</button>`:""}
-  <div class="avn">এই অ্যাকাউন্ট সর্বোচ্চ ২টি ডিভাইসে চালানো যায়। ডিভাইস বদলাতে চাইলে WhatsApp-এ (${NUM}) জানান।</div>
+  <div class="avn">এই অ্যাকাউন্ট সর্বোচ্চ ৩টি ডিভাইসে চালানো যায়। ডিভাইস বদলাতে চাইলে WhatsApp-এ (${NUM}) জানান।</div>
   ${err()}<button class="avb sec full" data-a="logout">লগআউট</button>`}
 function draw(){const o=$("avlsh");if(!o)return;
   const html=({pay:vPay,signup:vSignup,login:vLogin,reset:vReset,me:vMe,info:()=>head("জানানো হলো")+`<p class="avr">${esc(MSG)}</p><button class="avb full" data-a="login">ঠিক আছে</button>`})[VIEW]||vPay;
