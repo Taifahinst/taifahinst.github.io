@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 if(window.AVLUI)return;
-const NUM="01518918666",WA="8801518918666",PRICE="৩০০";
+const NUM="01518918666",WA="8801518918666",PRICE="৩০০/-";
 const BANK={name:"SHARIFUL ISLAM",ac:"20501290204648104",br:"New Market Branch, Dhaka",bank:"Islami Bank Bangladesh Limited"};
 const BASE=(window.AVL&&window.AVL.base)||"";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -49,7 +49,7 @@ const CSS=`
 #avlsh .avx{border:0;background:#F1F3F4;width:34px;height:34px;border-radius:50%;font-size:18px;color:#444;cursor:pointer}
 #avlsh .avr{margin:2px 0 12px;color:#55625f;font-size:14px}
 #avlsh .avp{background:linear-gradient(135deg,#2E6B5E,#3F6E94);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
-#avlsh .avp b{font-size:30px;line-height:1}#avlsh .avp small{display:block;opacity:.9;font-size:13px}#avlsh .avp .pl{font-size:13px;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:99px;display:inline-block;margin-bottom:4px}
+#avlsh .avp b{font-size:30px;line-height:1}#avlsh .avp small{display:block;opacity:.9;font-size:13px}#avlsh .avp .pl{font-size:12px;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:99px;display:inline-block;margin-bottom:6px;white-space:nowrap}#avlsh .avp>div:first-child{flex:none;display:flex;flex-direction:column;align-items:flex-start}
 #avlsh ul.avi{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:5px;font-size:14px}#avlsh ul.avi li{padding-left:22px;position:relative}#avlsh ul.avi li:before{content:"✓";position:absolute;left:2px;color:#2E6B5E;font-weight:700}
 #avlsh ol.avs{margin:0 0 10px;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
 #avlsh ol.avs>li{counter-increment:s;background:#EAF4F0;border-radius:14px;padding:10px 12px 10px 44px;position:relative;font-size:14px}
@@ -69,6 +69,8 @@ const CSS=`
 #avlsh dl.pmd dt{color:#6b7774;font-size:12px;margin-bottom:1px}#avlsh dl.pmd dd{margin:0;font-weight:600;word-break:break-word;line-height:1.35}
 #avlsh .pm code{font:700 17px/1.2 ui-monospace,monospace;background:#fff;border:1px dashed;border-radius:10px;padding:6px 10px;letter-spacing:.5px}
 #avlsh .abr{margin-top:9px;background:#FBF6E9;border:1px solid #C8A24A;border-radius:12px;padding:9px 11px;font-size:13px;color:#5d4a14}
+#avlsh .sal{background:linear-gradient(135deg,#FBF6E9,#fff);border:1px solid #e7d9b0;border-radius:14px;padding:10px 12px;margin:2px 0 10px;text-align:center}#avlsh .sal .ar{font-family:var(--far,"Amiri"),serif;font-size:20px;color:#2E6B5E;display:block;line-height:1.7}#avlsh .sal p{margin:2px 0 0;font-size:13.5px;color:#4a5552;line-height:1.55}
+#avlsh .dua{text-align:center;font-size:13px;color:#6b5a26;margin:10px 4px 0;line-height:1.6}
 #avlsh .num{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}#avlsh .num code{font:700 18px/1.2 ui-monospace,monospace;background:#fff;border:1px dashed #C8A24A;border-radius:10px;padding:6px 10px;letter-spacing:.5px;color:#7a5b12}
 #avlsh .avb{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:600 14.5px "Noto Sans Bengali",system-ui,sans-serif;cursor:pointer;background:#2E6B5E;color:#fff;text-decoration:none}
 #avlsh .avb.sec{background:#fff;color:#2E6B5E;box-shadow:inset 0 0 0 1.5px #2E6B5E}#avlsh .avb.wa{background:#1f9d55}#avlsh .avb.sm{padding:6px 10px;font-size:13px}
@@ -85,25 +87,25 @@ function style(){if($("avlcss"))return;const s=document.createElement("style");s
 
 /* ---------- শিট ---------- */
 let VIEW="pay",REASON="",MSG="",BUSY=false;
-const RS={bab:"এই বাবটি সম্পূর্ণ সংস্করণে আছে।",verb:"এই ফে'লটি সম্পূর্ণ সংস্করণে আছে।",course:"এই কোর্সটি সম্পূর্ণ সংস্করণে আছে।",bidaya:"«ছবি দেখে আরবি শিখি» সম্পূর্ণ সংস্করণে আছে।",book:"ইসম ল্যাবের এই বইটি সম্পূর্ণ সংস্করণে আছে।",word:"এই শব্দটি সম্পূর্ণ সংস্করণে আছে।"};
+const RS={bab:"এই বাবটি প্রিমিয়াম সংস্করণে রয়েছে।",verb:"এই ফে'লটি প্রিমিয়াম সংস্করণে রয়েছে।",course:"এই কোর্সটি প্রিমিয়াম সংস্করণে রয়েছে।",bidaya:"«ছবি দেখে আরবি শিখি» প্রিমিয়াম সংস্করণে রয়েছে।",book:"ইসম ল্যাবের এই বইটি প্রিমিয়াম সংস্করণে রয়েছে।",word:"এই শব্দটি প্রিমিয়াম সংস্করণে রয়েছে।"};
 function open(view,reason){style();VIEW=view||"pay";REASON=reason||"";MSG="";
   let o=$("avlsh");if(!o){o=document.createElement("div");o.id="avlsh";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o);
     o.addEventListener("click",e=>{if(e.target===o)close()});}
   draw()}
 function close(){const o=$("avlsh");if(o)o.remove()}
-function waLink(){const c=cache();const t="আসসালামু আলাইকুম। আমি Arabic Verb Lab-এর সম্পূর্ণ সংস্করণ (আজীবন "+PRICE+" টাকা) নিতে চাই।\nইমেইল: "+((c&&c.email)||"")+"\nপেমেন্টের মাধ্যম (bKash / ব্যাংক): \nট্রানজেকশন আইডি: ";
+function waLink(){const c=cache();const t="আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।\nআমি Arabic Verb Lab-এর প্রিমিয়াম সংস্করণ (আজীবন, হাদিয়া মূল্য "+PRICE+") নিতে আগ্রহী।\nইমেইল: "+((c&&c.email)||"")+"\nপেমেন্টের মাধ্যম (bKash / ব্যাংক): \nট্রানজেকশন আইডি: ";
   return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function head(t){return `<div class="avh"><h3>${t}</h3><button class="avx" data-a="x" aria-label="বন্ধ করুন">✕</button></div>`}
 function err(){return MSG?`<div class="ave">${esc(MSG)}</div>`:""}
 function vPay(){const c=cache();const acc=!!c,st=c&&c.st;
   if(st==="blocked")return head("অ্যাকাউন্ট বন্ধ আছে")+`<p class="avr">আপনার অ্যাকাউন্টটি বর্তমানে বন্ধ। বিস্তারিত জানতে WhatsApp-এ যোগাযোগ করুন।</p><a class="avb wa full" href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a><div class="avl"><button class="lnk" data-a="me">অ্যাকাউন্ট</button></div>`;
-  return head(st==="pending"?"অনুমোদনের অপেক্ষায়":"সম্পূর্ণ অ্যাপ আনলক করুন")+
-  `<p class="avr">${esc(RS[REASON]||"")} এখন ফ্রি সংস্করণে বাবে ফাতাহা, বাবে নাসারা ও ইসম ল্যাবের ১ম বই খোলা।</p>
-  <div class="avp"><div><span class="pl">আজীবন</span><b>${PRICE} টাকা</b></div><small>একবার পেমেন্ট · ৩টি ডিভাইসে চলবে · সব নতুন আপডেট অন্তর্ভুক্ত</small></div>
+  return head(st==="pending"?"আপনার অনুরোধ পৌঁছেছে":"প্রিমিয়াম সংস্করণ")+`<div class="sal"><span class="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ</span><p>${st==="pending"?"হাদিয়া পাঠিয়ে WhatsApp-এ জানালেই ইনশাআল্লাহ অল্প সময়ের মধ্যে আপনার অ্যাকাউন্ট প্রিমিয়াম হয়ে যাবে।":"আরবি শেখার এই সফরে আপনাকে আন্তরিক স্বাগতম। প্রিমিয়াম সংস্করণে পুরো অ্যাপটি আপনার জন্য খুলে যাবে।"}</p></div>`+
+  `<p class="avr">${esc(RS[REASON]||"")} ফ্রি সংস্করণে বাবে ফাতাহা, বাবে নাসারা ও ইসম ল্যাবের ১ম বই খোলা রয়েছে।</p>
+  <div class="avp"><div><span class="pl">আজীবন · হাদিয়া মূল্য</span><b>${PRICE}</b></div><small>একবারই · ৩টি ডিভাইসে চলবে · ভবিষ্যতের সব আপডেট অন্তর্ভুক্ত</small></div>
   <ul class="avi"><li>২০টি বাবের সব ফে'ল, তাসরীফ ও অনুশীলন</li><li>মদীনা রিডার, ছবি দেখে আরবি শিখি, কুরআনের ফে'ল, সীরাত ও ফিকহ</li><li>ইসম ল্যাবের সব বই — মদীনা, ফিকহ ও সীরাতের পরিভাষাসহ</li><li>সব কোর্সে টেস্ট, কুইজ ও রিভিশন</li></ul>
   <ol class="avs">
    <li class="${acc?"ok":""}"><b>অ্যাকাউন্ট খুলুন</b>${acc?`<div>${esc(c.email)}</div>`:`<div class="num"><button class="avb sm" data-a="signup">অ্যাকাউন্ট খুলুন</button><button class="avb sm sec" data-a="login">লগইন</button></div>`}</li>
-   <li><b>${PRICE} টাকা পাঠান — যেকোনো একটি উপায়ে</b>
+   <li><b>হাদিয়া মূল্য (${PRICE}) পাঠান — যেকোনো একটি মাধ্যমে</b>
     <div class="pm bk"><div class="pmh"><span class="pmb bkb">bKash</span><span class="pmt">Send Money · পার্সোনাল</span></div>
      <div class="pmr"><code>${NUM}</code><button class="avb sm sec" data-a="copy" data-v="${NUM}">কপি</button></div></div>
     <div class="pm ib"><div class="pmh"><span class="pmb ibb">ইসলামী ব্যাংক</span><span class="pmt">ব্যাংক ট্রান্সফার</span></div>
@@ -112,9 +114,9 @@ function vPay(){const c=cache();const acc=!!c,st=c&&c.st;
      <div><dt>ব্যাংক</dt><dd>${BANK.bank}</dd></div><div><dt>শাখা</dt><dd>${BANK.br}</dd></div></dl></div>
     <div class="abr"><b>দেশের বাইরে থাকেন?</b> WhatsApp-এ যোগাযোগ করুন — আপনার দেশ থেকে পেমেন্টের সহজ উপায় জানিয়ে দেওয়া হবে।</div></li>
    <li><b>WhatsApp-এ জানান</b><div>আপনার ইমেইল ও ট্রানজেকশন আইডি (বা পেমেন্টের স্ক্রিনশট) পাঠান।</div><div class="num"><a class="avb sm wa" href="${waLink()}" target="_blank" rel="noopener">WhatsApp-এ মেসেজ পাঠান</a></div></li>
-   <li><b>অনুমোদন হলেই সব খুলে যাবে</b><div>সাধারণত কয়েক ঘণ্টার মধ্যে।</div>${acc?`<div class="num"><button class="avb sm sec" data-a="check" ${BUSY?"disabled":""}>${BUSY?"যাচাই হচ্ছে…":"অবস্থা যাচাই করুন"}</button></div>`:""}</li>
-  </ol>${err()}${acc?`<div class="avl"><button class="lnk" data-a="me">অ্যাকাউন্ট</button></div>`:""}`}
-function vSignup(){return head("নতুন অ্যাকাউন্ট")+`<p class="avr">অ্যাকাউন্ট খুলতে কোনো টাকা লাগে না। টাকা পাঠানোর পর এই অ্যাকাউন্টটিই সক্রিয় করা হবে।</p>
+   <li><b>অনুমোদন হলেই প্রিমিয়াম চালু</b><div>ইনশাআল্লাহ সাধারণত কয়েক ঘণ্টার মধ্যে।</div>${acc?`<div class="num"><button class="avb sm sec" data-a="check" ${BUSY?"disabled":""}>${BUSY?"যাচাই হচ্ছে…":"অবস্থা যাচাই করুন"}</button></div>`:""}</li>
+  </ol><p class="dua">জাযাকুমুল্লাহু খাইরান। আপনার হাদিয়া এই কাজকে চালু রাখতে ও আরও সমৃদ্ধ করতে সাহায্য করবে।</p>${err()}${acc?`<div class="avl"><button class="lnk" data-a="me">অ্যাকাউন্ট</button></div>`:""}`}
+function vSignup(){return head("নতুন অ্যাকাউন্ট")+`<p class="avr">অ্যাকাউন্ট খোলা সম্পূর্ণ ফ্রি। হাদিয়া পাঠানোর পর এই অ্যাকাউন্টটিই প্রিমিয়াম করা হবে।</p>
   <form data-f="signup"><label>আপনার নাম</label><input name="name" autocomplete="name" required maxlength="60">
   <label>WhatsApp নম্বর</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="20">
   <label>ইমেইল</label><input name="email" type="email" autocomplete="email" required>
@@ -127,7 +129,7 @@ function vLogin(){return head("লগইন")+`<form data-f="login"><label>ই�
   <div class="avl"><button class="lnk" data-a="reset">পাসওয়ার্ড ভুলে গেছেন?</button> · <button class="lnk" data-a="signup">নতুন অ্যাকাউন্ট</button></div>`}
 function vReset(){return head("পাসওয়ার্ড রিসেট")+`<form data-f="reset"><p class="avr">আপনার ইমেইলে পাসওয়ার্ড বদলানোর লিংক পাঠানো হবে।</p><label>ইমেইল</label><input name="email" type="email" autocomplete="email" required>
   ${err()}<button class="avb full" ${BUSY?"disabled":""}>লিংক পাঠান</button></form><div class="avl"><button class="lnk" data-a="login">লগইনে ফিরুন</button></div>`}
-function vMe(){const c=cache();if(!c)return vLogin();const L={active:"সম্পূর্ণ সংস্করণ চালু",pending:"অনুমোদনের অপেক্ষায়",blocked:"বন্ধ"};
+function vMe(){const c=cache();if(!c)return vLogin();const L={active:"★ প্রিমিয়াম সদস্য",pending:"অনুমোদনের অপেক্ষায়",blocked:"বন্ধ"};
   return head("আমার অ্যাকাউন্ট")+`<p><b>${esc(c.name||"")}</b><br>${esc(c.email)}</p><p><span class="st ${esc(c.st)}">${L[c.st]||esc(c.st)}</span></p>
   ${c.st!=="active"?`<button class="avb full" data-a="pay">আনলক করার নিয়ম দেখুন</button>`:""}
   <div class="avn">এই অ্যাকাউন্ট সর্বোচ্চ ৩টি ডিভাইসে চালানো যায়। ডিভাইস বদলাতে চাইলে WhatsApp-এ (${NUM}) জানান।</div>
@@ -147,7 +149,7 @@ async function act(e){const a=e.currentTarget.dataset.a;
   if(a==="x")return close();if(a==="copy")return copyNum(e.currentTarget);
   if(["signup","login","reset","me","pay"].includes(a))return go(a);
   if(a==="check"){BUSY=true;MSG="";draw();try{const F=await fb();const u=await waitUser(F);if(!u){setCache(null);BUSY=false;return go("login")}
-      const c0=cache(),a2=await syncUser(F,u);BUSY=false;if(a2.st==="active"&&!(window.AVL&&AVL.paid))return reloadSoon("আলহামদুলিল্লাহ! অ্যাকাউন্ট সক্রিয় — সম্পূর্ণ অ্যাপ খুলছে");MSG=a2.st==="pending"?"এখনো অনুমোদন হয়নি। টাকা পাঠিয়ে WhatsApp-এ জানিয়ে থাকলে একটু পরে আবার দেখুন।":"";draw()}
+      const c0=cache(),a2=await syncUser(F,u);BUSY=false;if(a2.st==="active"&&!(window.AVL&&AVL.paid))return reloadSoon("আলহামদুলিল্লাহ! প্রিমিয়াম চালু হয়েছে — পুরো অ্যাপ খুলছে");MSG=a2.st==="pending"?"এখনো অনুমোদন হয়নি। হাদিয়া পাঠিয়ে WhatsApp-এ জানিয়ে থাকলে একটু পরে আবার দেখুন।":"";draw()}
     catch(x){BUSY=false;MSG=errMsg(x);draw()}return}
   if(a==="logout"){try{const F=await fb();await F.signOut(F.auth)}catch(x){}const was=window.AVL&&AVL.paid;setCache(null);close();if(was)reloadSoon("লগআউট হয়েছে");else try{window.toast&&toast("লগআউট হয়েছে")}catch(x){}}}
 async function sub(e){e.preventDefault();if(BUSY)return;const f=e.currentTarget,v=n=>(f.elements[n]&&f.elements[n].value||"").trim(),kind=f.dataset.f;
@@ -159,7 +161,7 @@ async function sub(e){e.preventDefault();if(BUSY)return;const f=e.currentTarget,
       try{await F.updateProfile(cred.user,{displayName:v("name")})}catch(x){}}
     else cred=await F.signInWithEmailAndPassword(F.auth,v("email"),f.elements.pw.value);
     const a=await syncUser(F,cred.user,{name:v("name"),phone:v("phone")});BUSY=false;
-    if(a.st==="active")return reloadSoon("আলহামদুলিল্লাহ! সম্পূর্ণ সংস্করণ চালু হচ্ছে");
+    if(a.st==="active")return reloadSoon("আলহামদুলিল্লাহ! প্রিমিয়াম সংস্করণ চালু হচ্ছে");
     VIEW="pay";draw();try{window.AVL&&AVL.onChange&&AVL.onChange()}catch(x){}}
   catch(x){BUSY=false;if(x&&x.code==="devfull"){try{const F=await fb();await F.signOut(F.auth)}catch(y){}setCache(null)}
     MSG=x&&x.code==="x-name"?"আপনার নাম লিখুন।":errMsg(x);draw()}}
@@ -169,7 +171,7 @@ async function refresh(){const c=cache();if(!c)return;let F;try{F=await fb()}cat
   const u=await waitUser(F);
   if(!u){setCache(null);if(window.AVL&&AVL.paid)reloadSoon("লগআউট হয়েছে");else try{AVL.onChange&&AVL.onChange()}catch(e){}return}
   try{const a=await syncUser(F,u);const paid=!!(window.AVL&&AVL.paid);
-    if((a.st==="active")!==paid)reloadSoon(a.st==="active"?"আলহামদুলিল্লাহ! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে — সম্পূর্ণ অ্যাপ খুলছে":"অ্যাকাউন্টের অবস্থা বদলেছে");
+    if((a.st==="active")!==paid)reloadSoon(a.st==="active"?"আলহামদুলিল্লাহ! আপনার অ্যাকাউন্ট প্রিমিয়াম হয়েছে — পুরো অ্যাপ খুলছে":"অ্যাকাউন্টের অবস্থা বদলেছে");
     else try{AVL.onChange&&AVL.onChange()}catch(e){}}
   catch(e){if(e&&e.code==="devfull"){try{await F.signOut(F.auth)}catch(x){}setCache(null);open("info");MSG=errMsg(e);VIEW="info";draw();if(window.AVL&&AVL.paid)setTimeout(()=>location.reload(),6000)}}}
 

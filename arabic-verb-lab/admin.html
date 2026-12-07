@@ -48,7 +48,7 @@ function draw(){const q=Q.toLowerCase();const cnt=k=>USERS.filter(u=>(u.status||
   const qi=$("q");qi.oninput=()=>{Q=qi.value;const p=qi.selectionStart;draw();const n=$("q");n.focus();n.setSelectionRange(p,p)};
   M.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.id,b))}
 async function act(a,id,btn){const u=USERS.find(x=>x.id===id);if(!u)return;let ch={};
-  if(a==="active"){if(!confirm((u.name||u.email)+" — সক্রিয় করবেন? (টাকা পেয়েছেন নিশ্চিত হয়ে)"))return;ch={status:"active",activatedAt:F.serverTimestamp()}}
+  if(a==="active"){if(!confirm((u.name||u.email)+" — সক্রিয় করবেন? (হাদিয়া পেয়েছেন নিশ্চিত হয়ে)"))return;ch={status:"active",activatedAt:F.serverTimestamp()}}
   else if(a==="blocked"){if(!confirm((u.name||u.email)+" — বন্ধ করবেন?"))return;ch={status:"blocked"}}
   else if(a==="pending")ch={status:"pending"};
   else if(a==="dev"){if(!confirm("এই ব্যবহারকারীর সব ডিভাইস মুছে দেবেন? পরের লগইনে নতুন করে যুক্ত হবে।"))return;ch={devices:[],tries:0}}
