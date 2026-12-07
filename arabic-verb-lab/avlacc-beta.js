@@ -94,7 +94,7 @@ const CSS=`
 #avlsh ol.avs>li{background:#1f4a3f;color:#dfe8e3;border:1px solid #2a5a4d}#avlsh ol.avs>li:before{background:#d9bb6a;color:#173a31}
 #avlsh ol.avs>li.ok{background:#1f4a3f}#avlsh ol.avs>li.ok:before{background:#2f6b5a;color:#e9d38d}
 #avlsh ol.avs small,#avlsh .pmt{color:#9fb3a8}
-#avlsh .pm{border:0}#avlsh .pm .pmt{color:#6b756f}
+#avlsh .pm{border:0;color:#173a31}#avlsh .pm .pmt{color:#6b756f}#avlsh .pm dl.pmd dt{color:#6b756f}#avlsh .pm dl.pmd dd{color:#173a31}
 #avlsh .abr{background:rgba(217,187,106,.1);border-color:#6d5f35;color:#e9d38d}
 #avlsh .dua{color:#9fb3a8}
 #avlsh .avl,#avlsh .avl a,#avlsh .lnk{color:#e9d38d}
