@@ -3,6 +3,7 @@
 "use strict";
 if(window.AVLUI)return;
 const NUM="01518918666",WA="8801518918666",PRICE="৩০০";
+const BANK={name:"SHARIFUL ISLAM",ac:"20501290204648104",br:"New Market Branch, Dhaka",bank:"Islami Bank Bangladesh Limited"};
 const BASE=(window.AVL&&window.AVL.base)||"";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -54,6 +55,20 @@ const CSS=`
 #avlsh ol.avs>li{counter-increment:s;background:#EAF4F0;border-radius:14px;padding:10px 12px 10px 44px;position:relative;font-size:14px}
 #avlsh ol.avs>li:before{content:counter(s);position:absolute;left:11px;top:10px;width:24px;height:24px;border-radius:50%;background:#2E6B5E;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
 #avlsh ol.avs>li.ok{background:#E4EEF7}#avlsh ol.avs>li.ok:before{content:"✓";background:#3F6E94}
+#avlsh .pm{margin-top:9px;border-radius:14px;padding:11px 12px;background:#fff;border:1px solid #C9D1D6;box-shadow:0 2px 8px rgba(20,40,35,.06);position:relative;overflow:hidden}
+#avlsh .pm:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+#avlsh .pm.bk:before{background:linear-gradient(#E2136E,#b30f57)}#avlsh .pm.ib:before{background:linear-gradient(#1a7f4b,#0d5a33)}
+#avlsh .pmh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+#avlsh .pmb{font-weight:800;font-size:14px;letter-spacing:.3px;padding:4px 11px;border-radius:99px;color:#fff}
+#avlsh .bkb{background:linear-gradient(135deg,#E2136E,#c0105d)}#avlsh .ibb{background:linear-gradient(135deg,#1a7f4b,#0f6238)}
+#avlsh .pmt{font-size:12.5px;color:#55625f}
+#avlsh .pmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#avlsh .pm.bk code{border-color:#E2136E;color:#a10d4f}#avlsh .pm.ib code{border-color:#1a7f4b;color:#0f6238;font-size:15.5px}
+#avlsh dl.pmd{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:14px}
+#avlsh dl.pmd>div{min-width:0}#avlsh dl.pmd>div.w{grid-column:1/-1}
+#avlsh dl.pmd dt{color:#6b7774;font-size:12px;margin-bottom:1px}#avlsh dl.pmd dd{margin:0;font-weight:600;word-break:break-word;line-height:1.35}
+#avlsh .pm code{font:700 17px/1.2 ui-monospace,monospace;background:#fff;border:1px dashed;border-radius:10px;padding:6px 10px;letter-spacing:.5px}
+#avlsh .abr{margin-top:9px;background:#FBF6E9;border:1px solid #C8A24A;border-radius:12px;padding:9px 11px;font-size:13px;color:#5d4a14}
 #avlsh .num{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}#avlsh .num code{font:700 18px/1.2 ui-monospace,monospace;background:#fff;border:1px dashed #C8A24A;border-radius:10px;padding:6px 10px;letter-spacing:.5px;color:#7a5b12}
 #avlsh .avb{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:600 14.5px "Noto Sans Bengali",system-ui,sans-serif;cursor:pointer;background:#2E6B5E;color:#fff;text-decoration:none}
 #avlsh .avb.sec{background:#fff;color:#2E6B5E;box-shadow:inset 0 0 0 1.5px #2E6B5E}#avlsh .avb.wa{background:#1f9d55}#avlsh .avb.sm{padding:6px 10px;font-size:13px}
@@ -76,7 +91,7 @@ function open(view,reason){style();VIEW=view||"pay";REASON=reason||"";MSG="";
     o.addEventListener("click",e=>{if(e.target===o)close()});}
   draw()}
 function close(){const o=$("avlsh");if(o)o.remove()}
-function waLink(){const c=cache();const t="আসসালামু আলাইকুম। আমি Arabic Verb Lab-এর সম্পূর্ণ সংস্করণ (আজীবন "+PRICE+" টাকা) নিতে চাই।\nইমেইল: "+((c&&c.email)||"")+"\nbKash ট্রানজেকশন আইডি: ";
+function waLink(){const c=cache();const t="আসসালামু আলাইকুম। আমি Arabic Verb Lab-এর সম্পূর্ণ সংস্করণ (আজীবন "+PRICE+" টাকা) নিতে চাই।\nইমেইল: "+((c&&c.email)||"")+"\nপেমেন্টের মাধ্যম (bKash / ব্যাংক): \nট্রানজেকশন আইডি: ";
   return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function head(t){return `<div class="avh"><h3>${t}</h3><button class="avx" data-a="x" aria-label="বন্ধ করুন">✕</button></div>`}
 function err(){return MSG?`<div class="ave">${esc(MSG)}</div>`:""}
@@ -88,8 +103,15 @@ function vPay(){const c=cache();const acc=!!c,st=c&&c.st;
   <ul class="avi"><li>২০টি বাবের সব ফে'ল, তাসরীফ ও অনুশীলন</li><li>মদীনা রিডার, ছবি দেখে আরবি শিখি, কুরআনের ফে'ল, সীরাত ও ফিকহ</li><li>ইসম ল্যাবের সব বই — মদীনা, ফিকহ ও সীরাতের পরিভাষাসহ</li><li>সব কোর্সে টেস্ট, কুইজ ও রিভিশন</li></ul>
   <ol class="avs">
    <li class="${acc?"ok":""}"><b>অ্যাকাউন্ট খুলুন</b>${acc?`<div>${esc(c.email)}</div>`:`<div class="num"><button class="avb sm" data-a="signup">অ্যাকাউন্ট খুলুন</button><button class="avb sm sec" data-a="login">লগইন</button></div>`}</li>
-   <li><b>bKash-এ Send Money করুন — ${PRICE} টাকা</b><div class="num"><code>${NUM}</code><button class="avb sm sec" data-a="copy">কপি</button></div><small>(পার্সোনাল নম্বর · «Send Money» অপশন ব্যবহার করুন)</small></li>
-   <li><b>WhatsApp-এ জানান</b><div>আপনার ইমেইল ও bKash ট্রানজেকশন আইডি পাঠান।</div><div class="num"><a class="avb sm wa" href="${waLink()}" target="_blank" rel="noopener">WhatsApp-এ মেসেজ পাঠান</a></div></li>
+   <li><b>${PRICE} টাকা পাঠান — যেকোনো একটি উপায়ে</b>
+    <div class="pm bk"><div class="pmh"><span class="pmb bkb">bKash</span><span class="pmt">Send Money · পার্সোনাল</span></div>
+     <div class="pmr"><code>${NUM}</code><button class="avb sm sec" data-a="copy" data-v="${NUM}">কপি</button></div></div>
+    <div class="pm ib"><div class="pmh"><span class="pmb ibb">ইসলামী ব্যাংক</span><span class="pmt">ব্যাংক ট্রান্সফার</span></div>
+     <dl class="pmd"><div class="w"><dt>অ্যাকাউন্ট নম্বর</dt><dd class="pmr"><code>${BANK.ac}</code><button class="avb sm sec" data-a="copy" data-v="${BANK.ac}">কপি</button></dd></div>
+     <div class="w"><dt>অ্যাকাউন্টের নাম</dt><dd>${BANK.name}</dd></div>
+     <div><dt>ব্যাংক</dt><dd>${BANK.bank}</dd></div><div><dt>শাখা</dt><dd>${BANK.br}</dd></div></dl></div>
+    <div class="abr"><b>দেশের বাইরে থাকেন?</b> WhatsApp-এ যোগাযোগ করুন — আপনার দেশ থেকে পেমেন্টের সহজ উপায় জানিয়ে দেওয়া হবে।</div></li>
+   <li><b>WhatsApp-এ জানান</b><div>আপনার ইমেইল ও ট্রানজেকশন আইডি (বা পেমেন্টের স্ক্রিনশট) পাঠান।</div><div class="num"><a class="avb sm wa" href="${waLink()}" target="_blank" rel="noopener">WhatsApp-এ মেসেজ পাঠান</a></div></li>
    <li><b>অনুমোদন হলেই সব খুলে যাবে</b><div>সাধারণত কয়েক ঘণ্টার মধ্যে।</div>${acc?`<div class="num"><button class="avb sm sec" data-a="check" ${BUSY?"disabled":""}>${BUSY?"যাচাই হচ্ছে…":"অবস্থা যাচাই করুন"}</button></div>`:""}</li>
   </ol>${err()}${acc?`<div class="avl"><button class="lnk" data-a="me">অ্যাকাউন্ট</button></div>`:""}`}
 function vSignup(){return head("নতুন অ্যাকাউন্ট")+`<p class="avr">অ্যাকাউন্ট খুলতে কোনো টাকা লাগে না। টাকা পাঠানোর পর এই অ্যাকাউন্টটিই সক্রিয় করা হবে।</p>
@@ -118,9 +140,9 @@ function draw(){const o=$("avlsh");if(!o)return;
   o.querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",act));
   const f=o.querySelector("form");if(f)f.addEventListener("submit",sub)}
 function go(v){VIEW=v;MSG="";draw()}
-async function copyNum(btn){let ok=false;try{await navigator.clipboard.writeText(NUM);ok=true}catch(e){}
-  if(!ok){try{const t=document.createElement("textarea");t.value=NUM;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(e){}}
-  btn.textContent=ok?"কপি হয়েছে ✓":"নম্বরটি লিখে নিন"}
+async function copyNum(btn){const V=btn.dataset.v||NUM;let ok=false;try{await navigator.clipboard.writeText(V);ok=true}catch(e){}
+  if(!ok){try{const t=document.createElement("textarea");t.value=V;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(e){}}
+  btn.textContent=ok?"কপি ✓":"লিখে নিন"}
 async function act(e){const a=e.currentTarget.dataset.a;
   if(a==="x")return close();if(a==="copy")return copyNum(e.currentTarget);
   if(["signup","login","reset","me","pay"].includes(a))return go(a);
