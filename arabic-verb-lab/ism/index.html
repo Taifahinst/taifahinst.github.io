@@ -63,7 +63,20 @@ html.dark .trm h4{color:#e3c57a}
 .books{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;justify-content:center}
 .bd.bkb{background:var(--lblue);border-color:#bfd2e4}
 .row .bds .bd.bkb{font-size:10.5px}
-@media(max-width:520px){.bgl{flex-basis:70px;font-size:12px;padding-top:6px}.bch,#tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.bch::-webkit-scrollbar,#tabs::-webkit-scrollbar{display:none}.bch .chip,#tabs .chip{flex:none;white-space:nowrap}.bgrp{padding:4px 0}.hints{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hints::-webkit-scrollbar{display:none}.hints button,.hints span{flex:none}}
+.fhead{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:2px 2px 8px;font:inherit;color:inherit;text-align:start}
+.fh1{font-weight:700;font-size:14px;color:var(--teal)}html.dark .fh1{color:#7cc7b3}
+.fsum{flex:1;min-width:0;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcar{font-size:14px;color:var(--mute);transition:transform .2s}
+.fcard.shut .fcar{transform:rotate(-90deg)}.fcard.shut .fbody{display:none}.fcard.shut .fhead{padding-bottom:2px}
+.stp{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;margin-inline-end:6px;vertical-align:1px}
+.flab small{font-weight:500}
+.bk2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:5px 6px;min-height:44px;font:inherit;color:var(--ink);line-height:1.25}
+.bk2 b{font-size:13.5px;font-weight:600}.bk2 small{font-size:11px;color:var(--mute)}
+.bk2.on{background:var(--blue);border-color:var(--blue);color:#fff}.bk2.on small{color:#e4eef7}
+.bk2.on b::before{content:"✓ "}
+.bch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,150px));gap:6px;align-self:stretch}
+.chip.more{border-style:dashed;color:var(--teal)}html.dark .chip.more{color:#7cc7b3}
+@media(max-width:520px){.bch{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.bgrp{flex-direction:column;gap:5px;padding:7px 0}.bgl{flex:none;padding:0;display:flex;gap:6px;align-items:baseline;font-size:12.5px}.bgl small{display:inline}.chips{gap:5px}.chip{padding:4px 9px}.hints{row-gap:5px}}
 .sels label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px;font-weight:600}
 .sels select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}
 .infobar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 2px 8px}
@@ -159,12 +172,15 @@ html.dark .rules h4{color:#7cc7b3}
 </header>
 <main>
   <div class="fcard" id="fcard">
-    <div class="bsec"><div class="bhead"><div class="flab">বই বাছাই করুন — এক বা একাধিক</div><button class="chip all" id="allB" type="button">সব বই</button></div><div id="books"></div></div>
-    <div class="flab">শব্দের ধরন</div>
+    <button class="fhead" id="fhead" type="button" aria-expanded="true"><span class="fh1">ছাঁকনি</span><span class="fsum" id="fsum"></span><span class="fcar">▾</span></button>
+    <div class="fbody" id="fbody">
+    <div class="bsec"><div class="bhead"><div class="flab"><span class="stp">১</span>বই বাছাই করুন <small>— এক বা একাধিক</small></div><button class="chip all" id="allB" type="button">সব বই</button></div><div id="books"></div></div>
+    <div class="flab"><span class="stp">২</span>শব্দের ধরন</div>
     <div class="chips" id="tabs"></div>
     <div class="sels">
       <label id="lsLab">পাঠ / অধ্যায়<select id="selL"></select></label>
       <label>সাজানো<select id="selS"><option value="l">পাঠের ক্রমে</option><option value="a">আরবি বর্ণক্রমে</option></select></label>
+    </div>
     </div>
   </div>
   <div class="infobar"><div class="info" id="info"></div><button class="lk" id="resetBtn" hidden>ছাঁকনি মুছুন</button><button class="lk" id="rndBtn">এলোমেলো একটি শব্দ</button></div>
@@ -236,9 +252,11 @@ function render(){let L;
   $("fcard").style.display=$("hints").style.display=Q?"none":""}
 const BCNT={};E.forEach(e=>e.bks.forEach(b=>BCNT[b]=(BCNT[b]||0)+1));
 function tabs(){const base=E.filter(e=>inBook(e)&&inLs(e));
-  $("books").innerHTML=BGRP.map(([g,gs,bs])=>{const allOn=bs.every(b=>BKS.includes(b));return `<div class="bgrp"><button class="bgl" type="button" data-g="${bs.join(",")}" title="পুরো সিরিজ বাছাই">${g}<small>${allOn?"সব বাছাই ✓":gs}</small></button><div class="bch">`+bs.map(b=>`<button class="chip bk${BKS.includes(b)?" on":""}" type="button" data-b="${b}" aria-pressed="${BKS.includes(b)}">${BOOKS[b][0]}<i>${BN(BCNT[b]||0)}</i></button>`).join("")+`</div></div>`}).join("");
+  $("books").innerHTML=BGRP.map(([g,gs,bs])=>{const allOn=bs.every(b=>BKS.includes(b));return `<div class="bgrp"><button class="bgl" type="button" data-g="${bs.join(",")}" title="পুরো সিরিজ একসাথে বাছাই/বাদ">${g}<small>${allOn?"সব বাছাই ✓":gs+" · সব বাছাই"}</small></button><div class="bch" style="--n:${bs.length===2?2:bs.length}">`+bs.map(b=>`<button class="bk2${BKS.includes(b)?" on":""}" type="button" data-b="${b}" aria-pressed="${BKS.includes(b)}"><b>${BOOKS[b][0]}</b><small>${BN(BCNT[b]||0)}টি শব্দ</small></button>`).join("")+`</div></div>`}).join("");
   $("allB").classList.toggle("on",!BKS.length);$("allB").innerHTML=`সব বই<i>${BN(E.length)}</i>`;
-  $("tabs").innerHTML=TABS.map(([k,t])=>{const n=base.filter(e=>inTab(e,k)).length;return n||k===TAB?`<button class="chip${k===TAB?" on":""}" data-t="${k}">${t}<i>${BN(n)}</i></button>`:""}).join("");
+  const MORE=["term","harf","mabni","gm","taks"];if(MORE.includes(TAB))TMORE=true;
+  $("tabs").innerHTML=TABS.filter(([k])=>TMORE||!MORE.includes(k)).map(([k,t])=>{const n=base.filter(e=>inTab(e,k)).length;return n||k===TAB?`<button class="chip${k===TAB?" on":""}" data-t="${k}">${t}<i>${BN(n)}</i></button>`:""}).join("")+(MORE.includes(TAB)?"":`<button class="chip more" type="button" id="tmore">${TMORE?"কম দেখান ▴":"আরও ধরন ▾"}</button>`);
+  const tl0=(TABS.find(t=>t[0]===TAB)||[])[1];$("fsum").textContent=(BKS.length?BKS.map(b=>BSH[b]).join("، "):"সব বই")+" · "+(TAB==="all"?"সব ধরন":tl0)+(LS?" · "+lshort(LS):"");
   const one=BKS.length===1;const ls=one?[...new Set(E.filter(inBook).flatMap(e=>e.ls).filter(l=>bookOf(l)===BKS[0]))].sort((a,b)=>a-b):[];if(LS&&!ls.includes(LS))LS=0;
   const isCh=one&&BKS[0]>=8;$("lsLab").firstChild.nodeValue=isCh?"অধ্যায়":"পাঠ";
   $("selL").disabled=!one;
@@ -248,7 +266,10 @@ $("books").onclick=e=>{const g=e.target.closest("[data-g]");if(g){const bs=g.dat
   const b=e.target.closest("[data-b]");if(!b)return;const k=+b.dataset.b;BKS=BKS.includes(k)?BKS.filter(x=>x!==k):BKS.concat(k);BKS.sort((a,c)=>a-c);LS=0;tabs();render()};
 $("allB").onclick=()=>{BKS=[];LS=0;tabs();render()};
 $("scope").onclick=e=>{if(e.target.id==="scAll"){BKS=[];LS=0;tabs();render()}};
-$("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;TAB=b.dataset.t;tabs();render()};
+let TMORE=false;
+$("fhead").onclick=()=>{const c=$("fcard").classList.toggle("shut");$("fhead").setAttribute("aria-expanded",!c);try{localStorage.setItem("ismFshut",c?"1":"")}catch(e){}};
+try{if(localStorage.getItem("ismFshut")==="1"){$("fcard").classList.add("shut");$("fhead").setAttribute("aria-expanded","false")}}catch(e){}
+$("tabs").onclick=e=>{if(e.target.closest("#tmore")){TMORE=!TMORE;tabs();return}const b=e.target.closest("[data-t]");if(!b)return;TAB=b.dataset.t;tabs();render()};
 $("selL").onchange=()=>{LS=+$("selL").value;tabs();render()};
 $("selS").onchange=()=>{SORT=$("selS").value;tabs();render()};
 $("resetBtn").onclick=()=>{TAB="all";BKS=[];LS=0;SORT="l";tabs();render()};

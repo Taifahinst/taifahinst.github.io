@@ -10,7 +10,30 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Arabic Verb Lab">
-<style>html{-webkit-text-size-adjust:100%}body{overscroll-behavior-x:none} @media(display-mode:standalone){body{padding-bottom:env(safe-area-inset-bottom,0px)}}</style>
+<style>html{-webkit-text-size-adjust:100%}body{overscroll-behavior-x:none} @media(display-mode:standalone){body{padding-bottom:env(safe-area-inset-bottom,0px)}}
+/* কোর্স বাছাই — দলভিত্তিক (৩.৮.৮) */
+.crsg{grid-column:1/-1;background:var(--card);border:1px solid #C9D1D6;border-radius:18px;padding:10px 12px 12px;margin-bottom:10px}
+.cgnow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--kl,#EAF4F0);border-radius:12px;padding:7px 11px;margin-bottom:6px;font-size:13px}
+.cgnow span{color:#5b6b70}.cgnow b{color:var(--kt,#1f4d43);font-size:15px}.cgnow em{font-style:normal;margin-inline-start:auto;font-size:12px;background:#fff;border-radius:999px;padding:1px 9px;color:var(--kt,#1f4d43)}
+.cgrp{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed #C9D1D6}
+.cgrp:first-of-type{border-top:0}
+.cgl{flex:0 0 96px;font-weight:700;font-size:13px;color:var(--kt,#1f4d43);line-height:1.3;padding-top:6px}
+.cgl small{display:block;font-weight:500;color:#5b6b70;font-size:11px}
+.cgch{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px}
+.crs2{position:relative;display:flex;align-items:center;gap:8px;text-align:start;border:1.5px solid #C9D1D6;background:var(--card);border-radius:13px;padding:7px 10px;font:inherit;color:inherit;cursor:pointer;min-height:48px;transition:.15s}
+.crs2:hover{border-color:var(--cc)}
+.crs2 .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--cl)}
+.crs2 .tx{min-width:0;display:flex;flex-direction:column}
+.crs2 b{font-size:13.5px;line-height:1.3;color:#1d3b34}
+.crs2 small{font-size:11.5px;color:#5b6b70}
+.crs2.on{border-color:var(--cc);background:var(--cl);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 22%,transparent)}
+.crs2.on b{color:var(--cc)}
+.crs2 .ok{position:absolute;top:-8px;right:8px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--cc);color:#fff;border-radius:999px;padding:0 7px;line-height:17px}
+.cgnote{margin-top:8px;font-size:12.5px;color:#5b6b70;background:#F1F3F4;border-radius:10px;padding:7px 10px;line-height:1.5}
+body.dark .crsg{background:#17211e;border-color:#2c3a36}body.dark .crs2{background:#1b2724;border-color:#2c3a36}body.dark .crs2 b{color:#e6edf0}body.dark .crs2.on{background:color-mix(in srgb,var(--cc) 25%,#17211e)}body.dark .crs2.on b{color:#fff}body.dark .crs2 small,body.dark .cgl small,body.dark .cgnow span{color:#a7b4bb}body.dark .cgnow{background:#1d332d}body.dark .cgnow b,body.dark .cgl{color:#9fd8c6}body.dark .cgnow em{background:#0f1714;color:#cfe}body.dark .cgnote{background:#202a27;color:#a7b4bb}body.dark .crs2 .ic{background:color-mix(in srgb,var(--cc) 30%,#111)}
+@media(max-width:520px){.cgrp{flex-direction:column;gap:6px}.cgl{flex:none;padding-top:0;display:flex;gap:6px;align-items:baseline}.cgl small{display:inline}.cgch{grid-template-columns:1fr 1fr;gap:6px}.crs2{padding:6px 8px;gap:7px}.crs2 .ic{width:28px;height:28px;font-size:16px}.crs2 b{font-size:12.8px}}
+@media print{.crsg{display:none!important}}
+</style>
 
 <style>
 @font-face{font-family:'Scheherazade New';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eeca66f7f89b.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -2386,7 +2409,10 @@ function renderHome(){
   const BN=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   const has=G=>G.filter(b=>VERBS.some(v=>v.b===b));
   const gM=has(MUJ),gZ=has(MAZ),gR=has(RUB);
-  const crs=`<div class="sech">🎓 কোর্স বেছে নিন</div><div class="crsrow">${Object.entries(CRS).map(([k,c])=>`<button class="crs ${k===COURSE?"on":""}" data-c="${k}" aria-pressed="${k===COURSE}"><span class="ic">${c.ic}</span><b>${c.t}</b><small>${c.d} <span class="course-count">${BN(k==="all"?ALLV.length:ALLV.filter(v=>v.cs.includes(k)).length)}টি ফে’ল</span></small></button>`).join("")}</div>
+  const CSH={aj:"আরবি ভাষা পাঠ",md:"মদীনা রিডার (বই ১–৮)",bd:"ছবি দেখে আরবি শিখি",qr:"কুরআনের ফে'ল",sr:"সীরাতুন নবী ﷺ",fq:"ফিকহের ফে'ল",all:"সব ফে'ল একসাথে"};
+  const CGRP=[["পাঠ্যবই","ধাপে ধাপে",["aj","md","bd"]],["কুরআন ও শরয়ী গ্রন্থ","মূল পাঠ থেকে",["qr","sr","fq"]],["একসাথে","সব বই মিলিয়ে",["all"]]];
+  const ccnt=k=>BN(k==="all"?ALLV.length:ALLV.filter(v=>v.cs.includes(k)).length);
+  const crs=`<div class="sech">🎓 কোর্স বেছে নিন</div><div class="crsg" role="radiogroup" aria-label="কোর্স বাছাই"><div class="cgnow"><span>এখন পড়ছেন</span><b>${CRS[COURSE].ic} ${CSH[COURSE]||CRS[COURSE].t}</b><em>${ccnt(COURSE)}টি ফে'ল</em></div>${CGRP.map(([g,gs,ks])=>`<div class="cgrp"><div class="cgl">${g}<small>${gs}</small></div><div class="cgch">${ks.filter(k=>CRS[k]).map(k=>`<button type="button" class="crs2${k===COURSE?" on":""}" data-c="${k}" role="radio" aria-checked="${k===COURSE}" title="${CRS[k].d}" style="--cc:${(CTHEME[k]||CTHEME.aj)[1]};--cl:${(CTHEME[k]||CTHEME.aj)[3]}"><span class="ic">${CRS[k].ic}</span><span class="tx"><b>${CSH[k]||CRS[k].t}</b><small>${ccnt(k)}টি ফে'ল</small></span>${k===COURSE?`<i class="ok">✓ চালু</i>`:""}</button>`).join("")}</div></div>`).join("")}<div class="cgnote">🔒 প্রতিটি কোর্সের অগ্রগতি, তারকা, কুইজ ও পরীক্ষার ফল আলাদা থাকে — এক কোর্সের প্রশ্ন অন্য কোর্সে মিশে যায় না। সব বই মিলিয়ে অনুশীলন করতে «সব ফে'ল একসাথে» বেছে নিন।</div></div>
     <section class="course-guide" aria-label="নির্বাচিত কোর্স"><div><h2>${CRS[COURSE].t}</h2><p>${CRS[COURSE].guide}</p></div><button type="button" class="btn" data-go="${CRS[COURSE].page}">${CRS[COURSE].action} →</button></section>`;
   let lsn="";if(COURSE==="md"){const L={};VERBS.forEach((v,i)=>(v.ml||[]).forEach(c=>{(L[c]=L[c]||[]).push(i)}));
     {const bks=[...new Set(Object.keys(L).map(c=>Math.floor(c/1000)))].sort((a,b)=>a-b);let LB=1;try{LB=+localStorage.getItem("vlablb")||bks[0]}catch(e){}if(!bks.includes(LB))LB=bks[0];
