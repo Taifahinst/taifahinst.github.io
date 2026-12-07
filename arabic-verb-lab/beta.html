@@ -514,6 +514,7 @@ body.wsOnly{background:var(--card)}body.wsOnly #ws{position:static;padding:0;bac
 .xb{background:#FBE9E7;color:#b03a2e;border-radius:99px;padding:0 8px;font-size:12px}
 #slS{font-size:18px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);min-width:220px}
 .vnote{margin:8px 0 2px;padding:8px 11px;border-radius:12px;background:#F1F3F4;border:1px solid #C9D1D6;font-size:13.5px;line-height:1.6;color:var(--ink,#22313a)}html.dark .vnote,body.dark .vnote{background:#22303a;border-color:#3a4a55;color:#e6edf2}
+#ismov{position:fixed;inset:0;z-index:9000;background:#f6f8f7}#ismov[hidden]{display:none}#ismov iframe{border:0;width:100%;height:100%;display:block}.ismic{font-family:var(--far)!important;font-style:normal;font-size:22px!important;font-weight:700;line-height:1;color:#3F6E94}.qtile.ismtile i.ismic::before{display:none}
 /* courses & lessons */
 .crsrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:6px 0 14px}
 .crs{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:2px solid #C9D1D6;background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;transition:.15s}
@@ -2390,6 +2391,7 @@ function renderHome(){
     <button class="qtile wide" data-b="99" style="--c:#C8A24A"><i>🎲</i><b>দ্রুত অনুশীলন শুরু করুন</b><small>${CRS[COURSE].t} — সব ফে'ল মিশিয়ে</small></button>
     <button class="qtile wide" data-tree="1" style="--c:#4f8a6f"><i>🌳</i><b>শব্দবৃক্ষ — শব্দ পরিবার</b><small>এক ধাতু থেকে ফে'ল, মাসদার, ইসমে ফায়েল-মাফউল ও প্রচলিত শব্দ</small></button>
     <button class="qtile wide" data-bdopen="" style="--c:#a8741a"><i>📒</i><b>ছবি দেখে আরবি শিখি</b><small>১০ অধ্যায় · ছবি, উচ্চারণ, খেলা ও পরীক্ষা</small></button>
+     <button class="qtile wide ismtile" data-ismopen="1" style="--c:#3F6E94"><i class="ismic">اِسْم</i><b>আরবি ইসম ল্যাব</b><small>ইসম ও হরফ — একবচন, দ্বিবচন, বহুবচন, লিঙ্গ, গাইর মুনসারিফ ও উদাহরণ</small></button>
   </div>`;
   const lsnBd=(()=>{const L={};VERBS.forEach((v,i)=>(v.bl||[]).forEach(c=>{(L[c]=L[c]||[]).push(i)}));return `<div class="sech">📒 ছবি দেখে আরবি শিখি — অধ্যায়ভিত্তিক ফে'ল অনুশীলন</div><div class="lsnrow">${Object.keys(L).map(Number).sort((a,b)=>a-b).map(c=>{const s2=L[c].filter(i=>S.seen[i]).length;return `<button class="lsn" data-b="${9000+c}"><b>${LSN(9000+c)}</b><small>${BN(L[c].length)}টি ফে'ল</small><div class="prog"><i style="width:${Math.round(s2/L[c].length*100)}%"></i></div></button>`}).join("")}</div>`})();
   const lsnQr=COURSE!=="qr"?"":(()=>{const n=Math.ceil(VERBS.length/50);let h=`<div class="sech">📙 কুরআনের ফে'ল — ব্যবহারের সংখ্যা অনুযায়ী স্তর</div><div class="mini" style="margin:0 2px 8px">প্রতি স্তরে ৫০টি ফে'ল; প্রথম স্তরে কুরআনে সবচেয়ে বেশি আসা ফে'লগুলো। তালিকার উৎস: Quranic Arabic Corpus (corpus.quran.com) — QURAN-NLP ডেটাসেটের মাধ্যমে।</div><div class="lsnrow">`;for(let k=0;k<n;k++){const L=VERBS.map((v,i)=>i).filter(i=>Math.floor(i/50)===k);const s2=L.filter(i=>S.seen[i]).length;const f1=VERBS[L[0]].qf||0,f2=VERBS[L[L.length-1]].qf||0;h+=`<button class="lsn" data-b="${20000+k}"><b>${LSN(20000+k)}</b><small>${BNd(L.length)}টি ফে'ল · কুরআনে ${BNd(f2)}–${BNd(f1)} বার</small><div class="prog"><i style="width:${Math.round(s2/L.length*100)}%"></i></div></button>`}return h+`</div>`})();
@@ -2407,7 +2409,7 @@ function renderHome(){
    `<div class="hpg" data-pg="lessons">${lsnPg}${bdLessonsHTML()}</div>`+
    `<div class="hpg" data-pg="tools">`+`<div class="sech">🎯 অনুশীলন কেন্দ্র · مَرْكَزُ التَّدْرِيبِ</div><div class="training-grid">${[["practice","অনুশীলন","🎯"],["persons","দামীর ও রূপ","👥"],["games","খেলা","🎮"],["oral","মুখে বলি","🗣️"]].map(([k,t,ic])=>`<button class="qtile" data-training="${k}"><i>${ic}</i><b>${t}</b></button>`).join("")}</div><div class="training-scope"><label for="trainingScope">অনুশীলনের বিষয় নির্বাচন করুন</label><select id="trainingScope"><option value="99">সব ফে'ল</option><option value="94">✅ একাধিক বাব বাছাই করুন…</option>${[...gM,...gZ,...gR].map(b=>`<option value="${b}">${BABS[b].bn}</option>`).join("")}${VT.map((T,t)=>VERBS.some(v=>vTypes(v).includes(t))?`<option value="${300+t*25}">${T.bn}</option>`:"").join("")}</select><div id="tsCB" hidden>${babChips()}</div></div><div class="sech">অন্যান্য সরঞ্জাম</div>
      <button class="bcard wide" style="--c:#C8A24A" data-b="99"><span class="ic">🎲</span><div><b>মিশ্র চ্যালেঞ্জ — সব বাব একসাথে${PREF.lang==="bnen"?" · Mixed Challenge":""}</b><div class="ct">${BNd(VERBS.length)}টি ফে'ল · “কোন বাব?” খেলা · স্পিড রাউন্ড · পুরো রিভিশন</div></div></button>
-     <button class="bcard wide" style="--c:#a8741a" data-bdopen=""><span class="ic">📒</span><div><b>ছবি দেখে আরবি শিখি</b><div class="ct">১০টি অধ্যায় · ৩০০+ ছবি · তিন লাইনের বাক্য · আরবি উচ্চারণ · Say It! · খেলা ও কুইজ · নমুনা পরীক্ষা ও সার্টিফিকেট</div></div></button>
+     <button class="bcard wide ismtile" style="--c:#3F6E94" data-ismopen="1"><span class="ic ismic">اِسْم</span><div><b>আরবি ইসম ল্যাব</b><div class="ct">ইসম ও হরফ আলাদা অংশে — যেকোনো বচন বা আলিফ-লামসহ খুঁজুন · দ্বিবচন, বহুবচন (সালিম/তাকসীর), লিঙ্গ, গাইর মুনসারিফ, ই'রাব ও উদাহরণ</div></div></button>      <button class="bcard wide" style="--c:#a8741a" data-bdopen=""><span class="ic">📒</span><div><b>ছবি দেখে আরবি শিখি</b><div class="ct">১০টি অধ্যায় · ৩০০+ ছবি · তিন লাইনের বাক্য · আরবি উচ্চারণ · Say It! · খেলা ও কুইজ · নমুনা পরীক্ষা ও সার্টিফিকেট</div></div></button>
      <button class="bcard wide" style="--c:#2E6B5E" data-b="97"><span class="ic">🧩</span><div><b>হরকত ছাড়া অনুশীলন — সব বাব</b><div class="ct">হরকতবিহীন ফে'ল দেখে বাব, সঠিক হরকত, রূপ, সিগাহ ও বহছ চেনা · প্রতিবার নতুন ধরন</div></div></button>
      
      <button class="bcard wide" style="--c:#6a4fb3" data-srs="1"><span class="ic">🔁</span><div><b>আজকের রিভিশন — পুনরাবৃত্তির সূচি</b><div class="ct">শেখা প্রতিটি ফে'ল ১, ২, ৪, ৭, ১৫, ৩০ ও ৬০ দিন পরপর ফিরে আসে — ঠিক যখন ভুলে যাওয়ার সময় হয়</div></div></button>
@@ -4352,7 +4354,14 @@ function closeBidaya(fromBtn){const o=document.getElementById("bdov");if(!o||o.h
 addEventListener("keydown",e=>{if(e.key==="Escape")closeBidaya(true)});
 function bdLessonsHTML(){const BN=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   return `<div class="sech">📒 ছবি দেখে আরবি শিখি — ১০টি অধ্যায়</div><div class="bdgrid">`+BDCH.map(([n,a,b])=>`<button class="bdch" data-bdch="${n}"><span class="no">${n===10?"📝":BN(n)}</span><span class="ar">${a}</span><small>${b}</small></button>`).join("")+`</div>`}
-function wireBidaya(root){(root||document).querySelectorAll("[data-bdopen]").forEach(b=>b.onclick=()=>{sfx&&sfx("pop");openBidaya(b.dataset.bdopen||null)});
+function openIsm(){try{sfx&&sfx("pop")}catch(e){}
+  if(window.ISM_HTML){let o=document.getElementById("ismov");if(!o){o=document.createElement("div");o.id="ismov";o.innerHTML='<iframe id="ismfr" title="আরবি ইসম ল্যাব"></iframe>';document.body.appendChild(o);document.getElementById("ismfr").srcdoc=window.ISM_HTML}o.hidden=false;document.body.classList.add("bdopen");return}
+  try{sessionStorage.setItem("avlFromApp","1");sessionStorage.setItem("avlY",String(window.scrollY||0))}catch(e){}
+  try{loaderShow("আরবি ইসম ল্যাব — খোলা হচ্ছে…",true)}catch(e){}
+  setTimeout(()=>{location.href="ism/index.html?from=app"},30)}
+function closeIsm(){const o=document.getElementById("ismov");if(!o)return;o.hidden=true;document.body.classList.remove("bdopen");try{document.getElementById("ismfr").contentWindow.speechSynthesis.cancel()}catch(e){}}
+addEventListener("message",e=>{if(e.data&&e.data.ismClose)closeIsm()});
+function wireBidaya(root){(root||document).querySelectorAll("[data-ismopen]").forEach(b=>b.onclick=()=>openIsm());(root||document).querySelectorAll("[data-bdopen]").forEach(b=>b.onclick=()=>{sfx&&sfx("pop");openBidaya(b.dataset.bdopen||null)});
   (root||document).querySelectorAll("[data-bdch]").forEach(b=>b.onclick=()=>{sfx&&sfx("pop");openBidaya(+b.dataset.bdch)})}
 
 /* ===== কুরআনের উদাহরণ ===== */
@@ -4967,7 +4976,7 @@ function groupTools(){
  var groups=[
   ["rev","🔁 রিভিশন ও অগ্রগতি","যা শিখেছেন তা ঝালিয়ে নিন",['[data-srs]','[data-b="96"]','[data-b="98"]','#progBtn']],
   ["chal","🏆 চ্যালেঞ্জ","সব বাব মিশিয়ে নিজেকে যাচাই",['[data-b="99"]','[data-b="97"]']],
-  ["learn","📚 শেখার উপকরণ","নিয়ম, শব্দ পরিবার ও ছবির পাঠ",['#treeBtn','#silaBtn','#qwBtn','[data-bdopen]']],
+  ["learn","📚 শেখার উপকরণ","নিয়ম, শব্দ পরিবার ও ছবির পাঠ",['#treeBtn','#silaBtn','#qwBtn','[data-bdopen]','[data-ismopen]']],
   ["teach","🧑‍🏫 শিক্ষক ও প্রিন্ট","ক্লাসের জন্য",['#wsBtn','#teachBtn']],
   ["more","📲 অ্যাপ","",['#instBtn','#offBtn']]];
  var oldHead=[].slice.call(g.querySelectorAll(".sech")).filter(function(h){return /অন্যান্য সরঞ্জাম/.test(h.textContent)})[0];
