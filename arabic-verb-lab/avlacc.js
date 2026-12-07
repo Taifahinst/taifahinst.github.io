@@ -22,7 +22,7 @@ function waitUser(F){return new Promise(r=>{const u=F.onAuthStateChanged(F.auth,
 async function syncUser(F,user,extra){
   const ref=F.doc(F.db,"users",user.uid);let s=await F.getDoc(ref);let d=s.exists()?s.data():null;
   if(!d){d={name:(extra&&extra.name)||user.displayName||"",phone:(extra&&extra.phone)||"",email:user.email||"",status:"pending",plan:"lifetime",createdAt:F.serverTimestamp(),devices:[dev()]};await F.setDoc(ref,d)}
-  else{const ds=d.devices||[];if(!ds.includes(dev())){if(ds.length>=2){const e=new Error("devfull");e.code="devfull";throw e}
+  else{const ds=d.devices||[];if(!ds.includes(dev())){if(ds.length>=2){try{await F.updateDoc(ref,{tries:(d.tries||0)+1,lastTry:F.serverTimestamp()})}catch(x){}const e=new Error("devfull");e.code="devfull";throw e}
     await F.updateDoc(ref,{devices:F.arrayUnion(dev()),lastSeen:F.serverTimestamp()})}}
   const a={uid:user.uid,email:user.email||"",name:d.name||"",st:d.status||"pending",t:Date.now()};setCache(a);return a}
 function errMsg(e){const c=(e&&e.code)||"";

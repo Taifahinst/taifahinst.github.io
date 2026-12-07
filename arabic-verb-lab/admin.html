@@ -16,6 +16,7 @@ label{display:block;font-size:13px;color:#55625f;margin:10px 0 4px}input{width:1
 .mt{font-size:13px;color:#55625f;word-break:break-all}.acts{display:flex;gap:6px;flex-wrap:wrap}
 .err{background:#FDECEA;color:#9b2c21;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:14px}
 .note{background:#F1F3F4;border-radius:10px;padding:10px;font-size:13.5px}code{background:#FBF6E9;border:1px solid #C8A24A;border-radius:6px;padding:1px 6px;word-break:break-all}
+.warn{background:#FDECEA;color:#9b2c21;border-radius:10px;padding:7px 10px;font-size:13.5px;font-weight:600}
 .cnt{font-size:13px;color:#55625f;margin:4px 0 10px}
 </style></head><body>
 <header><h1>অ্যাডমিন · Arabic Verb Lab</h1><button id="out" hidden>লগআউট</button></header>
@@ -35,12 +36,12 @@ async function load(){M.innerHTML='<div class="card">ব্যবহারকা
   try{const s=await F.getDocs(F.query(F.collection(F.db,"users"),F.orderBy("createdAt","desc"),F.limit(1000)));USERS=s.docs.map(d=>({id:d.id,...d.data()}));draw()}
   catch(x){M.innerHTML=`<div class="card err">লোড করা যায়নি: ${esc(x.code||x.message)}</div>`}}
 function draw(){const q=Q.toLowerCase();const cnt=k=>USERS.filter(u=>(u.status||"pending")===k).length;
-  const L=USERS.filter(u=>(TAB==="all"||(u.status||"pending")===TAB)&&(!q||[u.name,u.email,u.phone].join(" ").toLowerCase().includes(q)));
-  M.innerHTML=`<div class="tabs">${[["pending","অপেক্ষায় ("+BN(cnt("pending"))+")"],["active","সক্রিয় ("+BN(cnt("active"))+")"],["blocked","বন্ধ ("+BN(cnt("blocked"))+")"],["all","সব ("+BN(USERS.length)+")"]].map(([k,t])=>`<button data-t="${k}" class="${TAB===k?"on":""}">${t}</button>`).join("")}<button data-r="1">↻ রিফ্রেশ</button></div>
+  const L=USERS.filter(u=>(TAB==="all"||(TAB==="warn"?u.tries:(u.status||"pending")===TAB))&&(!q||[u.name,u.email,u.phone].join(" ").toLowerCase().includes(q)));
+  M.innerHTML=`<div class="tabs">${[["pending","অপেক্ষায় ("+BN(cnt("pending"))+")"],["active","সক্রিয় ("+BN(cnt("active"))+")"],["blocked","বন্ধ ("+BN(cnt("blocked"))+")"],["warn","⚠ সতর্কতা ("+BN(USERS.filter(u=>u.tries).length)+")"],["all","সব ("+BN(USERS.length)+")"]].map(([k,t])=>`<button data-t="${k}" class="${TAB===k?"on":""}">${t}</button>`).join("")}<button data-r="1">↻ রিফ্রেশ</button></div>
   <input id="q" placeholder="নাম, ইমেইল বা ফোন দিয়ে খুঁজুন" value="${esc(Q)}"><div class="cnt">${BN(L.length)} জন</div>`+
   L.map(u=>{const st=u.status||"pending",d=u.createdAt&&u.createdAt.toDate?u.createdAt.toDate():null,ph=(u.phone||"").replace(/\D/g,"");const wa=ph?("https://wa.me/"+(ph.startsWith("880")?ph:ph.startsWith("0")?"88"+ph:ph)):"";
     return `<div class="card u"><div class="top"><span class="nm">${esc(u.name||"(নাম নেই)")}</span><span class="st ${st}">${SL[st]||esc(st)}</span></div>
-    <div class="mt">${esc(u.email)}${u.phone?" · "+esc(u.phone):""}<br>যোগ দিয়েছেন: ${d?d.toLocaleString("bn-BD"):"—"} · ডিভাইস: ${BN((u.devices||[]).length)}/২${u.note?"<br>নোট: "+esc(u.note):""}</div>
+    <div class="mt">${esc(u.email)}${u.phone?" · "+esc(u.phone):""}<br>যোগ দিয়েছেন: ${d?d.toLocaleString("bn-BD"):"—"} · ডিভাইস: ${BN((u.devices||[]).length)}/২${u.note?"<br>নোট: "+esc(u.note):""}</div>${u.tries?`<div class="warn">⚠ ৩য় ডিভাইস থেকে লগইনের চেষ্টা: ${BN(u.tries)} বার${u.lastTry&&u.lastTry.toDate?" · শেষবার "+u.lastTry.toDate().toLocaleString("bn-BD"):""}</div>`:""}
     <div class="acts">${st!=="active"?`<button class="b" data-a="active" data-id="${u.id}">সক্রিয় করুন</button>`:""}${st!=="blocked"?`<button class="b r" data-a="blocked" data-id="${u.id}">বন্ধ করুন</button>`:""}${st==="blocked"?`<button class="b s" data-a="pending" data-id="${u.id}">অপেক্ষায় ফেরান</button>`:""}
     ${(u.devices||[]).length?`<button class="b g" data-a="dev" data-id="${u.id}">ডিভাইস রিসেট</button>`:""}<button class="b s" data-a="note" data-id="${u.id}">নোট</button>${wa?`<a class="b w" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div></div>`}).join("");
   M.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;draw()});M.querySelector("[data-r]").onclick=load;
@@ -50,7 +51,7 @@ async function act(a,id,btn){const u=USERS.find(x=>x.id===id);if(!u)return;let c
   if(a==="active"){if(!confirm((u.name||u.email)+" — সক্রিয় করবেন? (টাকা পেয়েছেন নিশ্চিত হয়ে)"))return;ch={status:"active",activatedAt:F.serverTimestamp()}}
   else if(a==="blocked"){if(!confirm((u.name||u.email)+" — বন্ধ করবেন?"))return;ch={status:"blocked"}}
   else if(a==="pending")ch={status:"pending"};
-  else if(a==="dev"){if(!confirm("এই ব্যবহারকারীর সব ডিভাইস মুছে দেবেন? পরের লগইনে নতুন করে যুক্ত হবে।"))return;ch={devices:[]}}
+  else if(a==="dev"){if(!confirm("এই ব্যবহারকারীর সব ডিভাইস মুছে দেবেন? পরের লগইনে নতুন করে যুক্ত হবে।"))return;ch={devices:[],tries:0}}
   else if(a==="note"){const n=prompt("নোট (যেমন bKash ট্রানজেকশন আইডি):",u.note||"");if(n===null)return;ch={note:n.slice(0,300)}}
   btn.disabled=true;try{await F.updateDoc(F.doc(F.db,"users",id),ch);Object.assign(u,ch,ch.status==="active"?{activatedAt:null}:{});draw()}catch(x){btn.disabled=false;alert("হয়নি: "+(x.code||x.message))}}
 $("out").onclick=()=>F.signOut(F.auth);
